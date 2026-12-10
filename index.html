@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puesto de pastelería 1:1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#ebe8d5,#1b1712);--panel:light-dark(#fbfaf3,#25201a);--ink:light-dark(#2a1f16,#f2ede1);--mute:light-dark(#6a5f50,#b8ad99);--line:light-dark(#d3ceb4,#3d3528);--pink:light-dark(#c2245a,#ff7aa6);--red:#d7261e;--yel:#f2c200;--blu:#2f6fd6;--grn:#2f7d4f;--bad:light-dark(#c01f18,#ff7b6e);--ok:light-dark(#2a7a4a,#7fd3a0)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(24px,3.2vw,36px);line-height:1.1;text-wrap:balance}
+h2{font-size:24px;line-height:1.1}
+h3{font-size:19px;line-height:1.15;margin:0 0 6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{padding-top:20px;padding-bottom:14px}
+.sub{margin:4px 0 0;color:var(--mute);font-size:15px}
+.stage{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.fig{position:relative;height:min(64svh,640px);min-height:420px;background:#dcdad1;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;transform:translateY(-50%);font:600 13px/1.2 Barlow,sans-serif;padding:3px 7px;border-radius:4px;white-space:nowrap;background:#fff;color:#2a1f16;box-shadow:0 1px 2px rgba(0,0,0,.22)}
+.lab.r{background:var(--red);color:#fff}.lab.y{background:var(--yel);color:#2a1f16}.lab.b{background:var(--blu);color:#fff}.lab.g{background:var(--grn);color:#fff}
+.badge{position:absolute;font:700 16px/1.1 "Barlow Condensed",sans-serif;background:rgba(42,31,22,.88);color:#fff;padding:5px 10px;border-radius:4px;white-space:nowrap}
+.split{position:absolute;background:#2a1f16}
+.recentrar{position:absolute;right:10px;bottom:10px;z-index:3;height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(42,31,22,.88);color:#fff;font:600 14px Barlow,sans-serif;cursor:pointer}
+.lab.tap{pointer-events:auto;cursor:pointer;border:0;display:inline-flex;align-items:center;gap:5px}
+.lab.tap::before{content:"";position:absolute;inset:-11px -6px}
+.lab.tap i{font-style:normal;font-size:15px;line-height:1;opacity:.9}
+.lab.tap.on{outline:2.5px solid #2a1f16;outline-offset:1px}
+.badge small{display:block;font:600 13px/1.25 Barlow,sans-serif;margin-top:2px;opacity:.92}
+.aviso{position:absolute;right:10px;top:10px;max-width:calc(100% - 150px);display:flex;align-items:center;gap:7px;font:600 13px/1.25 Barlow,sans-serif;background:#fff;color:#2a1f16;border:1.5px solid var(--pink);border-radius:16px;padding:5px 10px 5px 8px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.aviso b{flex:none;width:9px;height:9px;border-radius:50%;background:var(--pink);animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(.55);opacity:.5}}
+.ciclo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:8px 16px 4px;border-top:1px solid var(--line)}
+.play{width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;padding:0}
+.pista{position:relative;padding-bottom:22px}
+.lento{position:absolute;left:10px;bottom:10px;z-index:3;height:36px;padding:0 12px 0 30px;border:1.5px solid rgba(42,31,22,.88);border-radius:18px;background:rgba(255,255,255,.9);color:#2a1f16;font:600 14px Barlow,sans-serif;cursor:pointer}
+.lento::before{content:"";position:absolute;left:11px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:3px;border:1.5px solid currentColor}
+.lento[aria-pressed="true"]{background:rgba(42,31,22,.88);color:#fff}
+.lento[aria-pressed="true"]::before{background:#fff;box-shadow:inset 0 0 0 2px rgba(42,31,22,.88)}
+.pista input{width:100%;margin:0;height:28px;accent-color:var(--pink);cursor:pointer}
+.hitos{position:absolute;left:0;right:0;bottom:0;height:22px}
+.hitos button{position:absolute;top:0;transform:translateX(-50%);border:0;background:none;padding:2px 2px;font:500 13px/1.2 Barlow,sans-serif;color:var(--mute);cursor:pointer;white-space:nowrap}
+.hitos button::before{content:"";position:absolute;inset:-12px -6px -6px}
+.hitos button:first-child{transform:none}
+.hitos button.crit{color:var(--ink);font-weight:600}
+.hitos button.ya{color:var(--ink)}
+.ficha{max-width:680px;margin:10px 0 0;border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;background:var(--bg)}
+.fcab{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.fcab h3{margin:0;font-size:21px}
+.fcab button{flex:none;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;border-radius:8px}
+.escala{position:relative;height:30px;margin:30px 0 46px;display:flex;border-radius:4px;overflow:visible}
+.escala>span{position:relative;display:grid;place-items:center;font:700 14px "Barlow Condensed",sans-serif;color:#2a1f16;border-inline-end:1.5px solid var(--panel)}
+.escala>span:first-child{border-radius:4px 0 0 4px}.escala>span:nth-last-child(5){border-radius:0 4px 4px 0;border-inline-end:0}
+.escala>span small{position:absolute;bottom:-17px;font:500 11.5px Barlow,sans-serif;color:var(--mute);white-space:nowrap}
+.mk{position:absolute;transform:translateX(-50%);font:normal 600 12.5px/1.15 Barlow,sans-serif;white-space:nowrap;display:flex;flex-direction:column;align-items:center}
+.mk.a{bottom:100%;color:var(--bad)}.mk.d{top:100%;color:var(--ok);flex-direction:column-reverse}
+.mk.a::after{content:"";width:2.5px;height:9px;background:currentColor}
+.mk.d{top:calc(100% + 19px)}
+.nt{position:absolute;top:0;bottom:0;width:3px;transform:translateX(-50%);background:currentColor;box-shadow:0 0 0 1.5px #fff;border-radius:2px}
+.nt.a{color:var(--bad);bottom:auto;top:-3px;height:9px}.nt.d{color:var(--ok);top:auto;bottom:-3px;height:9px}
+.fpt{margin:4px 0 0;font-size:15px}
+.fpt b{font-weight:600}
+.fnota{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.board tr.foco>*{background:color-mix(in srgb,var(--yel) 24%,transparent)}
+.quiz{margin:12px 0 2px;border-top:1px solid var(--line);padding-top:10px}
+.quiz p{margin:0 0 8px;font-weight:600}
+.qops{display:flex;flex-wrap:wrap;gap:8px}
+.qops button{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer;text-align:left}
+.qops button.si{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:600}
+.qops button.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.qops button:disabled{cursor:default;opacity:1}
+.quiz p.qres{margin:8px 0 0;font-size:15px;font-weight:400}
+.qres:empty{display:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#4a3f33;font-weight:500}
+.tour{padding:0 16px 14px;border-top:1px solid var(--line)}
+.prog{display:flex;gap:4px;margin:0 -4px}
+.prog button{flex:1;border:0;background:none;padding:10px 4px 12px;cursor:pointer;min-height:26px}
+.prog button::before{content:"";display:block;height:4px;border-radius:2px;background:var(--line)}
+.prog button.hecho::before{background:color-mix(in srgb,var(--ink) 45%,var(--line))}
+.prog button[aria-current=step]::before{background:var(--ink)}
+.tnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.thead{display:grid;gap:1px}
+.tstep{font-size:14px;color:var(--mute)}
+.tour h2{font-size:26px;line-height:1.05}
+.nav{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 16px Barlow,sans-serif;cursor:pointer;padding:0 14px;white-space:nowrap}
+.nav span{font-size:24px;line-height:1}
+.nav.next{background:var(--ink);color:var(--bg);border-color:var(--ink);padding:0 18px}
+.nav:disabled{opacity:.3;cursor:default}
+.ttxt{margin:8px 0 0;max-width:72ch}
+.tkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mute);margin:8px 0 0}
+.tkey:empty{display:none}
+.tkey span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tkey i{width:11px;height:11px;border-radius:2px;display:inline-block}
+.exp{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.exp .note{flex-basis:100%;margin:0}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grp>span{font-size:14px;color:var(--mute);min-width:3.6em}
+.tog{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tog button{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 13px;border:0;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tog button+button{border-inline-start:1px solid var(--line)}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.sw{display:inline-flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;white-space:nowrap;min-height:44px}
+.sw input{appearance:none;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--ink)}.sw input:checked::after{left:21px}
+.chip{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;border-radius:8px}
+.act{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2.5px solid var(--pink);outline-offset:2px}
+.hint{font-size:14px;color:var(--mute);margin:0;flex-basis:100%}
+.hint:empty{display:none}
+.scroll{overflow-x:auto}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 16px;align-items:center;margin:10px 0 6px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center}
+.sc small{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.sc b{font:700 clamp(44px,8vw,64px)/.95 "Barlow Condensed",sans-serif}
+.sc span{font-weight:600;line-height:1.2}
+.sc.bad{color:var(--bad)}.sc.good{color:var(--ok)}.sc.mid{color:light-dark(#9a5b00,#f0b35a)}
+.sc small{color:var(--mute)}
+.arr{font:700 30px "Barlow Condensed",sans-serif;color:var(--mute)}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;margin-top:14px}
+.board table{width:100%;border-collapse:collapse;font-size:15px}
+.board th,.board td{text-align:left;padding:7px 10px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+.board thead th{border-top:0;font:700 17px "Barlow Condensed",sans-serif;color:var(--mute)}
+.board tbody th{font-weight:500;width:28%}
+.board td.bad{color:var(--bad)}.board td.good{color:var(--ok)}.board td.neu{color:var(--ink,#2a1f16)}
+.board td b{font-weight:600}
+.pt{display:inline-block;font-size:13px;color:var(--mute);border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-inline-start:6px;white-space:nowrap}
+.foot{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--mute);margin:8px 0 0}
+.foot p{margin:0}
+details.drawer{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-top:12px}
+details.drawer>summary{cursor:pointer;padding:12px 16px;min-height:48px;font:700 20px "Barlow Condensed",sans-serif}
+.dbody{padding:0 16px 16px}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px 26px}
+.ed section{border-top:1px solid var(--line);padding-top:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;align-items:center;padding:5px 0}
+.row label{font-size:14.5px}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--pink);height:24px}
+.val{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.val input{width:5.2em;font:500 16px Barlow,sans-serif;padding:4px 6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right;border-radius:3px}
+.val input:disabled{opacity:.7}
+.u{color:var(--mute);font-size:14px}
+.med{font-size:13px;color:var(--mute);display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.prov{border-style:dashed!important}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:14.5px;line-height:1.3}
+.chk input,.med input{width:18px;height:18px;accent-color:var(--pink);flex:none;margin:0}
+select{font:500 15px Barlow,sans-serif;padding:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;width:100%}
+.tabs{display:flex;gap:6px;margin:4px 0 8px}
+.tabs button{flex:1;justify-content:center}
+.tabs button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.note{font-size:13.5px;color:var(--mute);margin:6px 0}
+.read{display:grid;gap:5px;font-size:14.5px;margin-top:6px}
+.read div{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:4px}
+.read b{white-space:nowrap}
+.st{font-weight:600}.st.bad{color:var(--bad)}.st.good{color:var(--ok)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+#msg{font-size:14px;color:var(--mute)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.how p{margin:0;font-size:15px;color:var(--mute)}
+footer{padding:14px 0 28px;font-size:12px;color:#7a7266}
+@media(max-width:600px){
+ .wrap{padding:0 12px}
+ header.top{padding-top:14px;padding-bottom:10px}
+ h1{font-size:26px}
+ .sub{font-size:14px}
+ .fig{height:clamp(370px,50svh,460px);min-height:370px}
+ .ciclo{padding:6px 12px 2px;gap:10px}
+ .tour{padding:0 12px 12px}
+ .tnav{gap:8px}
+ .tour h2{font-size:23px}
+ .nav.next{padding:0 14px}
+ .ttxt{font-size:15.5px;line-height:1.45}
+ .board{padding:12px 12px 12px}
+ .board table{font-size:14px}
+ .board th,.board td{padding:7px 6px 7px 0}
+ .board tbody th{width:27%}
+ .pt{margin-inline-start:0;margin-top:2px}
+ .board td b{display:block}
+ .sum{gap:6px 10px}
+ .sc{grid-template-columns:1fr}
+ .grp>span{min-width:0;flex-basis:100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ header.top{padding-top:6px;padding-bottom:6px}
+ .sub{display:none}
+ h1{font-size:22px}
+ .fig{height:calc(100svh - 150px);min-height:200px}
+ .ttxt{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.aviso b{animation:none}}
+</style>
+</head>
+<body>
+<header class="wrap top"><h1>Puesto auxiliar de pastelería</h1><p class="sub">Modelo 3D a escala 1:1 · RULA antes y después de intervenir</p></header>
+
+<main class="wrap">
+  <div class="stage">
+    <div class="fig" id="fig">
+      <div class="loading" id="loading">Cargando el modelo 3D…</div>
+      <div class="labs" id="labs"></div>
+      <button class="lento" id="bLento" aria-pressed="true" title="El ciclo va 3 veces más despacio que el real, para alcanzar a leer">Cámara lenta</button>
+      <button class="recentrar" id="bVista" hidden>↺ Vista del paso</button>
+      <div class="aviso" id="aviso" hidden><b aria-hidden="true"></b>Toque o haga clic en un rótulo para ver su puntaje. Arrastre de lado para girar.</div>
+    </div>
+    <div class="ciclo" id="ciclo" hidden>
+      <button class="play" id="bPlay" aria-pressed="false" aria-label="Ver el ciclo en movimiento"></button>
+      <div class="pista">
+        <input type="range" id="rFase" min="0" max="1000" step="5" value="280" aria-label="Momento del ciclo">
+        <div class="hitos"><button data-f="0" style="left:0">Toma</button><button data-f="crit" class="crit" style="left:28%">Desmolda ★</button><button data-f=".62" style="left:62%">Entrega</button><button data-f=".88" style="left:88%">Vuelve</button></div>
+      </div>
+    </div>
+    <section class="tour" aria-label="Recorrido">
+      <div class="prog" id="prog"></div>
+      <div class="tnav">
+        <button class="nav" id="bPrev" aria-label="Paso anterior"><span aria-hidden="true">‹</span></button>
+        <div class="thead" aria-live="polite"><span class="tstep" id="tStep"></span><h2 id="tTit"></h2></div>
+        <button class="nav next" id="bNext">Siguiente</button>
+      </div>
+      <div class="ficha" id="ficha" role="region" aria-label="Por qué puntúa" hidden></div>
+      <p class="ttxt" id="tTxt"></p>
+      <p class="tkey" id="tKey"></p>
+      <div class="quiz" id="quiz" hidden></div>
+    </section>
+  </div>
+
+  <section class="board" aria-labelledby="tBoard">
+    <h2 id="tBoard">Resultado RULA</h2>
+    <div class="sum" id="sum"></div>
+    <div class="scroll"><div id="board"></div></div>
+    <div class="foot">
+      <p>RULA (McAtamney y Corlett, 1993) calculado con los ángulos del modelo: son estimados hasta medirlos con Kinovea desde video.</p>
+      <p>Repetitividad: OCRA checklist, en la ficha técnica.</p>
+    </div>
+  </section>
+
+  <details class="drawer" id="dExp">
+    <summary>Explorar por su cuenta</summary>
+    <div class="dbody exp">
+      <div class="grp"><span>Escena</span><div class="tog" role="group" aria-label="Escena">
+        <button data-vista="antes">Antes</button><button data-vista="despues">Después</button><button data-vista="comparar">Comparar</button></div></div>
+      <div class="grp" id="segPost"><span>Después</span><div class="tog" role="group" aria-label="Postura del después">
+        <button data-post="semi">Semisentada</button><button data-post="pie">De pie con apoyapiés</button></div></div>
+      <div class="grp"><span>Vista</span><div class="tog" role="group" aria-label="Vista">
+        <button data-cam="lateral">Lateral</button><button data-cam="frontal">Frontal</button><button data-cam="tres">3/4</button></div></div>
+      <div class="grp"><span>Capa</span><div class="tog" role="group" aria-label="Capa">
+        <button data-capa="postura">Postura</button><button data-capa="cotas">Cotas</button><button data-capa="mejoras">Peligros y mejoras</button><button data-capa="nada">Sin rótulos</button></div></div>
+      <div class="grp"><label class="sw"><input type="checkbox" id="cocina" role="switch">Mostrar la cocina</label>
+        <button class="chip act" id="bPng" hidden>Captura (PNG)</button></div>
+      <p class="hint" id="hint"></p>
+      <p class="note">Arrastre sobre el modelo para girarlo y pellizque o use la rueda para acercarlo. Al tocar un botón de vista vuelve el encuadre.</p>
+    </div>
+  </details>
+
+  <details class="drawer interno" hidden>
+    <summary>Editar medidas, ángulos y puntajes</summary>
+    <div class="dbody">
+      <div id="panel"></div>
+      <div class="tools">
+        <button class="chip" id="bObj" hidden>Exportar modelo (OBJ)</button>
+        <button class="chip" id="bCopy">Copiar medidas para la ficha</button>
+        <button class="chip" id="bReset">Restaurar valores</button>
+        <span id="msg" role="status"></span>
+      </div>
+    </div>
+  </details>
+
+  <details class="drawer interno" hidden>
+    <summary>Cómo medir para que el modelo sea fiel</summary>
+    <div class="dbody how">
+      <div><h3>Estatura</h3><p>Descalza, de espalda a la pared, talones juntos y mirada al frente. Con la estatura se escalan todos los segmentos (proporciones de Drillis y Contini).</p></div>
+      <div><h3>Mesa y alcances</h3><p>Con flexómetro: alto hasta la superficie, largo, fondo, distancia del abdomen al borde y del borde al punto donde trabaja con las manos.</p></div>
+      <div><h3>Ángulos (±10°)</h3><p>Graben de perfil, con la cámara a la altura de la cadera, a unos 3 m y perpendicular al cuerpo. En Kinovea, midan el ángulo en el cuadro de mayor exigencia y márquenlo como medido.</p></div>
+      <div><h3>Fotos y video</h3><p>Con autorización y sin mostrar el rostro. La maniquí del modelo no tiene cara a propósito.</p></div>
+    </div>
+  </details>
+</main>
+<footer>Personaje 3D: Microsoft Rocketbox, © 2020 Microsoft, licencia MIT.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/RoundedBoxGeometry.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/OBJExporter.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
+<script>
+{
+const R=Math.PI/180,cos=Math.cos,sin=Math.sin,$=s=>document.querySelector(s);
+const KEY='puesto-pasteleria-1a1-v6',VIEJAS=['puesto-pasteleria-1a1-v5','puesto-pasteleria-1a1-v4'];
+const BARZ=-.05;
+const MODS0={elev:false,abd:false,apoyo:false,cruce:false,desv:false,giroM:false,giroN:false,giroT:false,musc:false,carga:0};
+const DEF={H:167,mesaAlto:90,mesaLargo:180,mesaFondo:70,dist:8,alcance:25,objAlto:22,tarea:'ligera',horas:8,pieCont:30,pausaDur:5,pausaCada:50,cicloSeg:4,
+ antes:{t:18,n:35,s:0,e:90,w:-20,k:0,auto:true},
+ despues:{t:5,n:15,s:0,e:90,w:0,k:0,auto:true},
+ intv:{dMesa:-7,bandeja:true,manosD:8,alcanceD:12,tapete:true,postura:'semi',alfa:35,apoyapies:true,calzado:true,pausas:true,giratoria:false,recipiente:true},
+ rula:{antes:{...MODS0,desv:true,musc:true},despues:{...MODS0,musc:true}},
+ med:{},vista:'antes',edit:'antes',cam:'lateral',capa:'postura',cocina:false};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const merge=(a,b)=>{for(const k in b){if(!(k in a))continue;if(b[k]&&typeof b[k]==='object'&&typeof a[k]==='object')merge(a[k],b[k]);else a[k]=b[k]}return a};
+let S=clone(DEF);
+/* De versiones viejas se conservan las medidas; el ajuste de la mesa del después vuelve al valor nuevo */
+try{let raw=JSON.parse(localStorage.getItem(KEY)||'null');for(const k of VIEJAS){if(raw)break;raw=JSON.parse(localStorage.getItem(k)||'null');if(raw&&raw.intv)delete raw.intv.dMesa}if(raw){merge(S,raw);S.med=raw.med||{}}}catch(e){}
+/* Al abrir, siempre: escena Antes, vista Lateral, capa Postura */
+for(const k of ['vista','edit','cam','capa','cocina'])S[k]=DEF[k];
+let free=false,fase=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const get=p=>p.split('.').reduce((o,k)=>o[k],S);
+const put=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((o,k)=>o[k],S)[l]=v};
+const fmt=v=>(Math.round(v*10)/10).toLocaleString('es-CO'),cm=v=>Math.round(v).toLocaleString('es-CO');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Proporciones de segmento según estatura (Drillis y Contini) */
+const A=H=>({foot:.039*H,footL:.152*H,shank:.246*H,thigh:.245*H,tr:.288*H,neck:.05*H,head:.13*H,ua:.186*H,fa:.146*H,hand:.108*H,shW:.259*H,hipW:.191*H,dep:.125*H});
+/* Altura de trabajo respecto del codo (Grandjean) */
+const BANDA={precision:[5,10,'de precisión (decorar)'],ligera:[-15,-10,'ligero (desmoldar, empacar)'],pesada:[-40,-15,'pesado (amasar)']};
+/* Rojo = fuera de los cortes de RULA */
+const RANGO={t:v=>Math.abs(v)<=20,n:v=>v>=0&&v<=20,s:v=>v>=-20&&v<=20,e:v=>v>=60&&v<=100,w:v=>Math.abs(v)<=15};
+
+/* Con o (ciclo en movimiento) se trabaja sobre una copia: S no cambia */
+function pose(sc,o){
+ const H=S.H/100,a=A(H),P=o?{...S[sc],...o.P}:S[sc],D=sc==='despues',I=S.intv;
+ const floor=D&&I.tapete?.015:0,sole=D&&I.calzado?.012:0,top=(S.mesaAlto+(D?I.dMesa:0))/100,edge=-S.mesaFondo/200;
+ const sit=D&&I.postura==='semi',pie=D&&I.postura==='pie'&&I.apoyapies;
+ const surf=top+(D&&I.giratoria?.11:0),work=o&&o.work||{y:surf+(D&&I.bandeja?I.manosD:S.objAlto)/100,z:edge+(D&&I.bandeja?I.alcanceD:S.alcance)/100};
+ const pz=edge-S.dist/100-a.dep/2-(sit?.03:0);
+ const k=sit?0:P.k*R,ath=sit?I.alfa*R:k/2,ash=sit?-4*R:-k/2;
+ const py=floor+sole+a.foot+a.thigh*cos(ath)+a.shank*cos(ash);
+ const hip={y:py,z:pz},knee={y:py-a.thigh*cos(ath),z:pz+a.thigh*sin(ath)},ank={y:knee.y-a.shank*cos(ash),z:knee.z+a.shank*sin(ash)};
+ let legR=null;
+ if(pie){const T={y:.215+a.foot*.5,z:edge+BARZ},dy=T.y-py,dz=T.z-pz,d=Math.min(Math.hypot(dy,dz),a.thigh+a.shank-.003),phi=Math.atan2(dz,-dy),b=Math.acos((a.thigh**2+d*d-a.shank**2)/(2*a.thigh*d)),t1=phi+b,kn={y:py-a.thigh*cos(t1),z:pz+a.thigh*sin(t1)};const a2=Math.atan2(T.z-kn.z,-(T.y-kn.y));legR={knee:kn,ank:{y:kn.y-a.shank*cos(a2),z:kn.z+a.shank*sin(a2)}}}
+ const t=P.t*R,u={y:cos(t),z:sin(t)},f={y:-sin(t),z:cos(t)};
+ const sh={y:py+a.tr*u.y,z:pz+a.tr*u.z};
+ const na=(P.t+P.n)*R,nu={y:cos(na),z:sin(na)},nf={y:-sin(na),z:cos(na)};
+ const ntop={y:sh.y+a.neck*nu.y,z:sh.z+a.neck*nu.z},hr=a.head/2,hc={y:ntop.y+hr*nu.y,z:ntop.z+hr*nu.z};
+ const eye={y:hc.y+.01*nu.y+.075*nf.y,z:hc.z+.01*nu.z+.075*nf.z};
+ /* a1: brazo desde la vertical hacia abajo (+ adelante); el brazo respecto del tronco es s = a1 + t */
+ let a1,a2,falta=0;
+ if(P.auto){
+  const W={y:work.y+.06,z:work.z-.05},dy=W.y-sh.y,dz=W.z-sh.z,raw=Math.hypot(dy,dz);
+  const d=Math.min(Math.max(raw,Math.abs(a.ua-a.fa)+.01),a.ua+a.fa-.002);
+  falta=Math.max(0,raw-(a.ua+a.fa));
+  const phi=Math.atan2(dz,-dy),b=Math.acos((a.ua**2+d*d-a.fa**2)/(2*a.ua*d));
+  a1=phi-b;const el={y:sh.y-a.ua*cos(a1),z:sh.z+a.ua*sin(a1)};a2=Math.atan2(W.z-el.z,-(W.y-el.y));
+  P.s=Math.round(a1/R+P.t);P.e=Math.round((a2-a1)/R);
+ }else{a1=(P.s-P.t)*R;a2=a1+P.e*R}
+ const el={y:sh.y-a.ua*cos(a1),z:sh.z+a.ua*sin(a1)},wr={y:el.y-a.fa*cos(a2),z:el.z+a.fa*sin(a2)},ah=a2+P.w*R;
+ const ht={y:wr.y-a.hand*cos(ah),z:wr.z+a.hand*sin(ah)},hm={y:(wr.y+ht.y)/2,z:(wr.z+ht.z)/2};
+ const gap=Math.hypot(hm.y-work.y,hm.z-work.z);
+ const ang={t:P.t,n:P.n,s:P.s,e:P.e,w:P.w,k:sit?0:P.k};
+ const elbowY=py+a.tr-a.ua;
+ return {H,a,floor,sole,top,surf,edge,work,sit,pie,legR,hip,knee,ank,sh,ntop,hc,eye,el,wr,ht,hm,u,f,nu,nf,a1,a2,ah,ang,falta,gap,elbowY,P,D,I};
+}
+const flags=p=>({t:!RANGO.t(p.ang.t),n:!RANGO.n(p.ang.n),s:!RANGO.s(p.ang.s),e:!RANGO.e(p.ang.e),w:!RANGO.w(p.ang.w),k:!p.sit&&p.ang.k>30});
+
+/* ---------- RULA (McAtamney y Corlett, 1993) ---------- */
+const TA=[[[1,2,2,2,2,3,3,3],[2,2,2,2,3,3,3,3],[2,3,2,3,3,3,4,4]],
+ [[2,3,3,3,3,4,4,4],[3,3,3,3,3,4,4,4],[3,4,4,4,4,4,5,5]],
+ [[3,3,4,4,4,4,5,5],[3,4,4,4,4,4,5,5],[4,4,4,4,4,5,5,5]],
+ [[4,4,4,4,4,5,5,5],[4,4,4,4,4,5,5,5],[4,4,4,5,5,5,6,6]],
+ [[5,5,5,5,5,6,6,7],[5,6,6,6,6,7,7,7],[6,6,6,7,7,7,7,8]],
+ [[7,7,7,7,7,8,8,9],[8,8,8,8,8,9,9,9],[9,9,9,9,9,9,9,9]]];
+const TB=[[1,3,2,3,3,4,5,5,6,6,7,7],[2,3,2,3,4,5,5,5,6,7,7,7],[3,3,3,4,4,5,5,6,6,7,7,7],[5,5,5,6,6,7,7,7,7,7,8,8],[7,7,7,7,7,8,8,8,8,8,8,8],[8,8,8,8,8,8,8,9,9,9,9,9]];
+const TC=[[1,2,3,3,4,5,5],[2,2,3,4,4,5,5],[3,3,3,4,4,5,6],[3,3,3,4,5,6,6],[4,4,4,5,6,7,7],[4,4,5,6,6,7,7],[5,5,6,6,7,7,7],[5,5,6,7,7,7,7]];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function rula(sc){
+ const p=pose(sc),g=p.ang,M=S.rula[sc],b=x=>x?1:0;
+ const brazo=clamp((g.s<-20?2:g.s<=20?1:g.s<=45?2:g.s<=90?3:4)+b(M.elev)+b(M.abd)-b(M.apoyo),1,6);
+ const ante=clamp((g.e>=60&&g.e<=100?1:2)+b(M.cruce),1,3);
+ const aw=Math.abs(g.w),mun=clamp((aw<5?1:aw<=15?2:3)+b(M.desv),1,4);
+ const giro=M.giroM?2:1;
+ const sA=TA[brazo-1][ante-1][(mun-1)*2+(giro-1)];
+ const cuello=clamp((g.n<0?4:g.n<=10?1:g.n<=20?2:3)+b(M.giroN),1,6);
+ const tronco=clamp((p.sit&&g.t<=5?1:Math.abs(g.t)<=5?1:g.t<=20?2:g.t<=60?3:4)+b(M.giroT),1,6);
+ const piernas=p.pie?2:1;
+ const sB=TB[cuello-1][(tronco-1)*2+(piernas-1)];
+ const extra=b(M.musc)+(+M.carga||0),C=Math.min(8,sA+extra),Dd=Math.min(7,sB+extra);
+ const fin=TC[C-1][Dd-1];
+ return {p,brazo,ante,mun,giro,A:sA,cuello,tronco,piernas,B:sB,C,D:Dd,fin};
+}
+const NAC=f=>f<=2?1:f<=4?2:f<=6?3:4;
+const NIVEL=f=>f<=2?'Aceptable':f<=4?'Investigar; puede requerir cambios':f<=6?'Investigar y cambiar pronto':'Investigar y cambiar de inmediato';
+
+/* Textos de ángulos: palabra, no signo */
+const NOM={t:'Tronco',n:'Cuello',s:'Brazo',e:'Codo',w:'Muñeca'};
+function angTxt(k,v){const r=Math.round(v),a=Math.abs(r);if(k==='e')return `${a}° flexión`;if(a===0)return k==='w'?'0° neutra':'0° neutro';return `${a}° ${r>0?'flexión':'extensión'}`}
+
+/* ---------- 3D ---------- */
+const fig=$('#fig'),labs=$('#labs');
+let renderer,scene,cam,ctl,env,kit,gA,gB,need=false,mats,lastLabels=[];
+const V=(x,y,z)=>new THREE.Vector3(x,y,z),UP=()=>V(0,1,0),X0=.25;
+const P3=(x,p)=>V(x,p.y,p.z);
+function M(c,o={}){const m=new THREE.MeshStandardMaterial({color:c,roughness:.75,metalness:0,envMapIntensity:o.metalness?1:.45,...o});m.color.convertSRGBToLinear();return m}
+function texCanvas(w,h,fn,lin){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=lin?THREE.LinearEncoding:THREE.sRGBEncoding;t.anisotropy=8;return t}
+/* Geometrías compartidas: se crean una sola vez y se reutilizan en cada reconstrucción */
+const GC=new Map(),qk=v=>Math.round(v*1000);
+function gc(k,f){let g=GC.get(k);if(!g){g=f();g.userData.c=1;GC.set(k,g)}return g}
+function mesh(g,geo,m,sh=true){const o=new THREE.Mesh(geo,m);o.castShadow=sh;o.receiveShadow=true;g.add(o);return o}
+function rgeo(w,h,d,r){r=Math.min(r??.006,w/2-1e-4,h/2-1e-4,d/2-1e-4);return gc(`rb${qk(w)},${qk(h)},${qk(d)},${qk(r)}`,()=>THREE.RoundedBoxGeometry&&r>.0008?new THREE.RoundedBoxGeometry(w,h,d,2,r):new THREE.BoxGeometry(w,h,d))}
+function box(g,m,w,h,d,x,y,z,r){const o=mesh(g,rgeo(w,h,d,r),m);o.position.set(x,y,z);return o}
+function cyl(g,m,r,h,x,y,z,seg=28){const o=mesh(g,gc(`cy${qk(r)},${qk(h)},${seg}`,()=>new THREE.CylinderGeometry(r,r,h,seg)),m);o.position.set(x,y+h/2,z);return o}
+const sph=(r,w=24,h=16)=>gc(`sp${qk(r)},${w},${h}`,()=>new THREE.SphereGeometry(r,w,h));
+function ball(g,m,r,p,s=[1,1,1]){const o=mesh(g,sph(r),m);o.position.copy(p);o.scale.set(...s);return o}
+function along(o,A1,B1){const d=B1.clone().sub(A1),L=d.length();o.position.copy(A1).addScaledVector(d,.5);o.scale.y=L;o.quaternion.setFromUnitVectors(UP(),d.normalize());return o}
+function caps(g,m,A1,B1,rA,rB){along(mesh(g,gc(`cp${qk(rA)},${qk(rB)}`,()=>new THREE.CylinderGeometry(rB,rA,1,24,1,true)),m),A1,B1);ball(g,m,rA,A1);ball(g,m,rB,B1)}
+function tube(g,m,A1,B1,r,seg=16){return along(mesh(g,gc(`tb${qk(r)},${seg}`,()=>new THREE.CylinderGeometry(r,r,1,seg)),m),A1,B1)}
+function lathe(pts,seg=40){return gc('la'+seg+JSON.stringify(pts.map(([r,y])=>[qk(r),qk(y)])),()=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg))}
+function guide(g,pts,col,dash){const geo=new THREE.BufferGeometry().setFromPoints(pts);const m=dash?new THREE.LineDashedMaterial({color:col,dashSize:.025,gapSize:.018,depthTest:false}):new THREE.LineBasicMaterial({color:col,depthTest:false});const l=new THREE.Line(geo,m);if(dash)l.computeLineDistances();l.renderOrder=5;l.userData.guia=true;g.add(l);return l}
+/* arco en el plano lateral; el ángulo se mide desde arriba (+y) hacia adelante (+z) */
+function arc(g,x,c,r,a0,a1,col){const pts=[];const n=28;for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;pts.push(V(x,c.y+r*cos(a),c.z+r*sin(a)))}guide(g,pts,col)}
+const dirPt=(x,c,r,a)=>V(x,c.y+r*cos(a),c.z+r*sin(a));
+function rrect(x,y,w,h,r){const s=new THREE.Shape();s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s}
+/* contorno de rosa: seis pétalos redondeados */
+function roseAt(P,cx,cy,r){const n=96;for(let i=0;i<=n;i++){const t=i/n*Math.PI*2,rr=r*(.84+.16*Math.abs(cos(3*t))),x=cx+rr*cos(t),y=cy+rr*sin(t);i?P.lineTo(x,y):P.moveTo(x,y)}return P}
+/* costura: contorno fino más oscuro sobre una pieza de tela */
+function seam(o,w,h,z,y=0){const l=new THREE.LineSegments(gc(`ed${qk(w)},${qk(h)}`,()=>new THREE.EdgesGeometry(new THREE.PlaneGeometry(w,h))),mats.seam);l.position.set(0,y,z);o.add(l);return l}
+
+function initMats(){
+ const holeDraw=(c,w,h,bg,fg)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;for(let i=0;i<8;i++)for(let j=0;j<8;j++){c.beginPath();c.arc(16+i*32,16+j*32,9,0,7);c.fill()}};
+ const holes=texCanvas(256,256,(c,w,h)=>holeDraw(c,w,h,'#2b2d2f','#0a0b0c')),holesB=texCanvas(256,256,(c,w,h)=>holeDraw(c,w,h,'#ffffff','#000000'),true);
+ for(const t of [holes,holesB]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(9,6)}
+ const floorT=texCanvas(512,512,(c,w,h)=>{c.fillStyle='#b8a48e';c.fillRect(0,0,w,h);for(let i=0;i<4;i++)for(let j=0;j<4;j++){c.fillStyle=`hsl(30,${16+((i*7+j*3)%5)}%,${60+((i*3+j*5)%4)}%)`;c.fillRect(i*128+2,j*128+2,124,124)}});
+ floorT.wrapS=floorT.wrapT=THREE.RepeatWrapping;floorT.repeat.set(10,10);
+ /* acero cepillado en una sola dirección */
+ const brushed=texCanvas(512,512,(c,w,h)=>{c.fillStyle='#7a7a7a';c.fillRect(0,0,w,h);for(let i=0;i<3200;i++){const y=Math.random()*h,x=Math.random()*w,len=80+Math.random()*420,v=90+Math.random()*80|0;c.fillStyle=`rgba(${v},${v},${v},.5)`;c.fillRect(x-len/2,y,len,1)}},true);
+ brushed.wrapS=brushed.wrapT=THREE.RepeatWrapping;
+ mats={steel:M('#c9ced2',{metalness:.9,roughness:.34,roughnessMap:brushed}),chrome:M('#e6e8ea',{metalness:1,roughness:.1}),steelD:M('#8e959b',{metalness:.85,roughness:.35,roughnessMap:brushed}),
+  uni:M('#f6f5f1',{roughness:.85}),apron:M('#cbc4a0',{roughness:.95,side:THREE.DoubleSide}),strap:M('#5e3f2a',{roughness:.8}),skin:M('#d9a98b',{roughness:.6}),
+  pant:M('#41454c',{roughness:.85}),shoe:M('#1e1e1f',{roughness:.4}),sole:M('#5d6267',{roughness:.85}),soleA:M('#2e2e30',{roughness:.85}),glove:M('#2c2f35',{roughness:.55}),frame:M('#141416',{roughness:.35}),net:M('#ffffff',{roughness:.9,transparent:true,opacity:.88}),
+  risk:M('#d7261e',{roughness:.7}),sil:M('#f7f6f1',{roughness:.5}),silIn:M('#e4e0d4',{roughness:.6}),piece:M('#e2b98c',{roughness:.7}),
+  bin:M('#d5dade',{roughness:.08,transparent:true,opacity:.26,depthWrite:false,side:THREE.DoubleSide}),binE:M('#c3c9ce',{roughness:.12,transparent:true,opacity:.7}),
+  matTop:M('#ffffff',{map:holes,bumpMap:holesB,bumpScale:.9,roughness:.92}),yel:M('#f2c200',{roughness:.6}),rubber:M('#18191a',{roughness:.85}),
+  seat:M('#1f4d3d',{roughness:.42}),seatD:M('#143327',{roughness:.6}),black:M('#151617',{roughness:.45}),floor:M('#ffffff',{map:floorT,roughness:.6}),
+  wall:M('#dfe4d7',{roughness:.95}),fridge:M('#f1f2ef',{roughness:.4}),panel:M('#1b2226',{roughness:.3}),band:new THREE.MeshBasicMaterial({color:0x2f9d5f,transparent:true,opacity:.35,depthWrite:false}),
+  work:M('#c2245a',{roughness:.4}),blob:new THREE.MeshBasicMaterial({map:texCanvas(64,64,(c,w,h)=>{const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,w,h)}),transparent:true,depthWrite:false}),seam:new THREE.LineBasicMaterial({color:0x7d7356})};
+}
+
+function buildEnv(){
+ const g=new THREE.Group();
+ const fl=mesh(g,new THREE.PlaneGeometry(14,14),mats.floor,false);fl.rotation.x=-Math.PI/2;fl.position.z=-.5;
+ const grid=new THREE.GridHelper(4,8,0x5a3d28,0x5a3d28);grid.material.transparent=true;grid.material.opacity=.12;grid.position.set(0,.001,-.4);grid.userData.guia=true;g.add(grid);
+ /* la cocina va aparte: solo en 3/4 o con el interruptor */
+ const k=new THREE.Group();g.add(k);kit=k;
+ const w=mesh(k,new THREE.PlaneGeometry(10,3.2),mats.wall,false);w.position.set(0,1.6,-2.2);
+ const w2=mesh(k,new THREE.PlaneGeometry(5,3.2),mats.wall,false);w2.position.set(-2.6,1.6,.3);w2.rotation.y=Math.PI/2;
+ const win=texCanvas(256,128,(c,w,h)=>{c.fillStyle='#f4f7f5';c.fillRect(0,0,w,h);c.strokeStyle='#7d8580';c.lineWidth=5;c.strokeRect(3,3,w-6,h-6);for(let i=1;i<6;i++){c.beginPath();c.moveTo(i*w/6,0);c.lineTo(i*w/6,h);c.stroke()}c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke()});
+ const wi=mesh(k,new THREE.PlaneGeometry(1.6,.8),new THREE.MeshBasicMaterial({map:win}),false);wi.position.set(1.7,1.75,-2.19);
+ box(k,mats.fridge,.68,1.92,.72,-1.25,.96,-1.75,.03);box(k,mats.steelD,.025,.5,.03,-.95,1.25,-1.38,.008);
+ box(k,mats.steel,.78,.95,.8,-.4,.475,-1.75,.02);box(k,mats.panel,.2,.12,.012,-.2,.78,-1.345,.004);box(k,mats.steel,.78,.55,.75,-.4,1.25,-1.77,.02);box(k,mats.steelD,.6,.025,.02,-.4,1.38,-1.39,.008);
+ box(k,mats.steel,1.0,.88,.75,.65,.44,-1.78,.02);box(k,mats.panel,.96,.02,.7,.65,.89,-1.78,.006);
+ for(let i=0;i<4;i++)cyl(k,mats.black,.022,.03,.33+i*.2,.6,-1.39,16);
+ box(k,mats.steel,1.3,.45,.95,.65,2.3,-1.72,.02);
+ const rk=new THREE.Group();k.add(rk);rk.position.set(-2.05,0,-.6);
+ for(const [x,z] of [[-.25,-.33],[.25,-.33],[-.25,.33],[.25,.33]])tube(rk,mats.steel,V(x,.08,z),V(x,1.75,z),.012);
+ for(let i=0;i<12;i++){const y=.25+i*.12;box(rk,mats.steelD,.5,.008,.64,0,y,0,.003)}
+ for(const [x,z] of [[-.25,-.33],[.25,-.33],[-.25,.33],[.25,.33]])ball(rk,mats.panel,.04,V(x,.04,z));
+ const sign=texCanvas(256,96,(c,w,h)=>{c.fillStyle='#1f8ad0';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='600 44px Barlow, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('Cocina',w/2,h/2+2)});
+ const sg=mesh(k,new THREE.PlaneGeometry(.32,.12),new THREE.MeshBasicMaterial({map:sign}),false);sg.position.set(.3,2.25,-2.19);
+ box(k,new THREE.MeshBasicMaterial({color:0xffffff}),1.2,.04,.08,0,2.9,-.6,.01);
+ return g;
+}
+
+/* arms (solo en movimiento): por lado, hombro, codo, muñeca, punta de la mano, eje de flexión y tinte del brazo */
+function body(g,p,F,show,arms){
+ const a=p.a,rs=p.H/1.67,red=m=>show?mats.risk:m;
+ const hipW=a.hipW*.27;
+ for(const sd of [-1,1]){
+  const hx=X0+sd*hipW,useR=sd===1&&p.legR,kn=useR?p.legR.knee:p.knee,an=useR?p.legR.ank:p.ank;
+  const legM=(F.k&&!p.sit)?red(mats.pant):mats.pant;
+  caps(g,legM,P3(hx,p.hip),P3(hx,kn),.083*rs,.058*rs);
+  caps(g,legM,P3(hx,kn),P3(hx,{y:an.y+.02,z:an.z}),.056*rs,.04*rs);
+  /* zapato: suela, puntera redondeada y talón */
+  const FL=a.footL,gy=an.y-a.foot-p.sole,sl=.016+p.sole,fz=an.z+FL*.25;
+  if(!useR){const bl=mesh(g,gc('blob',()=>new THREE.PlaneGeometry(1,1)),mats.blob,false);bl.rotation.x=-Math.PI/2;bl.scale.set(.15*rs,FL*1.35,1);bl.position.set(hx,gy+.002,fz)}
+  box(g,p.sole?mats.sole:mats.soleA,.094*rs,sl,FL*1.03,hx,gy+sl/2,fz,.006);
+  ball(g,mats.shoe,.5,V(hx,gy+sl+.024*rs,fz+FL*.16),[.088*rs,.066*rs,FL*.68]);
+  box(g,mats.shoe,.086*rs,.07*rs,FL*.32,hx,gy+sl+.035*rs,fz-FL*.31,.028);
+  cyl(g,mats.shoe,.045*rs,.035*rs,hx,gy+sl+.035*rs,an.z,20);
+ }
+ const tM=F.t?red(mats.uni):mats.uni;
+ const pel=mesh(g,lathe([[0,-.13],[.13,-.11],[.17,-.05],[.175,.02],[.16,.08],[0,.1]]),mats.pant);pel.scale.set(rs*1.02,rs,rs*.78);pel.position.copy(P3(X0,p.hip));
+ const L=a.tr;
+ const tor=mesh(g,lathe([[0,-.02],[.165,0],[.15,L*.3],[.162,L*.6],[.175,L*.82],[.16,L*.95],[.09,L*1.03],[0,L*1.05]].map(([r,y])=>[r*rs,y])),tM);
+ tor.scale.z=.66;tor.position.copy(P3(X0,p.hip));tor.quaternion.setFromUnitVectors(UP(),V(0,p.u.y,p.u.z));
+ /* delantal: peto con bolsillo y costuras, falda con bolsillo */
+ const bw=.29*rs,bh=L*.62,bib=mesh(g,rgeo(bw,bh,.012,.004),mats.apron);bib.quaternion.copy(tor.quaternion);
+ bib.position.copy(P3(X0,{y:p.hip.y+p.u.y*L*.6+p.f.y*.108*rs,z:p.hip.z+p.u.z*L*.6+p.f.z*.108*rs}));
+ seam(bib,bw*.92,bh*.94,.0068);
+ const pk=box(bib,mats.apron,bw*.62,bh*.26,.006,0,-bh*.22,.008,.002);seam(pk,bw*.62*.9,bh*.26*.84,.0035);
+ /* falda: casco curvo sobre los muslos; sentada, lo que sobra del largo de la tela cae desde la rodilla */
+ const skG=gc('skirt',()=>new THREE.CylinderGeometry(1,1,1,16,1,true,-.95,1.9)),wb=V(X0,p.hip.y+.05,p.hip.z+.02),kn=V(X0,p.knee.y-(p.sit?0:.04),p.knee.z);
+ const lap=mesh(g,skG,mats.apron);along(lap,kn,wb);lap.scale.x=.21*rs;lap.scale.z=.13*rs;
+ if(p.sit){const cae=Math.max(.04,.56*rs-wb.distanceTo(kn)),dr=mesh(g,skG,mats.apron);along(dr,V(X0,kn.y-cae,kn.z+.02),V(X0,kn.y,kn.z+.02));dr.scale.x=.2*rs;dr.scale.z=.1*rs}
+ const ti=mesh(g,gc('belt'+qk(rs),()=>new THREE.TorusGeometry(.163*rs,.012,8,40)),mats.strap);ti.rotation.x=Math.PI/2;ti.scale.y=.8;ti.position.set(X0,p.hip.y+.05,p.hip.z+.01);
+ for(const sd of [-1,1]){const b0=V(X0+sd*.13*rs,p.hip.y+p.u.y*L*.91+p.f.y*.115,p.hip.z+p.u.z*L*.91+p.f.z*.115),b1=V(X0+sd*.06,p.sh.y+.03,p.sh.z-.02);tube(g,mats.strap,b0,b1,.008,8)}
+ caps(g,F.n?red(mats.skin):mats.skin,P3(X0,{y:p.sh.y-.02*p.u.y,z:p.sh.z-.02*p.u.z}),P3(X0,p.ntop),.05*rs,.045*rs);
+ /* yaw: la cabeza gira sobre el eje del cuello hacia el recipiente */
+ const nuV=V(0,p.nu.y,p.nu.z),yaw=p.yaw||0;
+ const hd=ball(g,mats.skin,p.a.head*.43,P3(X0,p.hc),[.86,1.08,1]);hd.quaternion.setFromUnitVectors(UP(),nuV);if(yaw)hd.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(nuV,yaw));
+ const tb=22*R,nd=V(0,p.nu.y*cos(tb)-p.nf.y*sin(tb),p.nu.z*cos(tb)-p.nf.z*sin(tb));const net=mesh(g,gc('net'+qk(p.a.head),()=>new THREE.SphereGeometry(p.a.head*.47,28,14,0,Math.PI*2,0,Math.PI*.5)),mats.net);net.position.copy(hd.position);net.quaternion.setFromUnitVectors(UP(),nd);net.scale.set(.92,1.05,1.02);
+ const fv=V(0,p.nf.y,p.nf.z).applyAxisAngle(nuV,yaw),xa=V(1,0,0).applyAxisAngle(nuV,yaw),fq=new THREE.Quaternion().setFromUnitVectors(V(0,0,1),fv);
+ const ec=P3(X0,p.hc).addScaledVector(nuV,.01).addScaledVector(fv,.075+.012*rs);
+ for(const sd of [-1,1]){const r=mesh(g,gc('lens'+qk(rs),()=>new THREE.TorusGeometry(.026*rs,.004,8,24)),mats.frame);r.position.copy(ec).addScaledVector(xa,sd*.036*rs);r.quaternion.copy(fq)}
+ tube(g,mats.frame,ec.clone().addScaledVector(xa,-.012),ec.clone().addScaledVector(xa,.012),.003,8);
+ ball(g,mats.skin,.016*rs,P3(X0,p.hc).addScaledVector(fv,p.a.head*.4).addScaledVector(nuV,-.03*rs),[.8,1.2,1]);
+ const hm={};
+ for(const sd of [-1,1]){
+  const A2=arms&&arms[sd],Fa=A2?A2.F:F;
+  const S1=A2?A2.S1:V(X0+sd*a.shW*.42,p.sh.y-.03*p.u.y,p.sh.z-.03*p.u.z),E=A2?A2.E:V(X0+sd*.19*rs,p.el.y,p.el.z),Wr=A2?A2.W:V(X0+sd*.085,p.wr.y,p.wr.z),Ht=A2?A2.Ht:V(X0+sd*.06,p.ht.y,p.ht.z);
+  hm[sd]=Wr.clone().add(Ht).multiplyScalar(.5);
+  const mid=S1.clone().lerp(E,.5),slv=Fa.s?red(mats.uni):mats.uni;
+  /* manga corta con dobladillo */
+  ball(g,slv,.052*rs,S1);caps(g,slv,S1,mid,.05*rs,.047*rs);
+  const hem=mesh(g,gc('hem'+qk(rs),()=>new THREE.TorusGeometry(.047*rs,.006,8,28)),slv);hem.position.copy(mid);hem.quaternion.setFromUnitVectors(V(0,0,1),E.clone().sub(S1).normalize());
+  caps(g,Fa.s?red(mats.skin):mats.skin,mid,E,.038*rs,.034*rs);
+  caps(g,Fa.e?red(mats.skin):mats.skin,E,Wr,.033*rs,.025*rs);
+  /* mano enguantada: palma, dedos juntos y pulgar separado; k es el eje de flexión (−x en el plano lateral) */
+  const hM=Fa.w?red(mats.glove):mats.glove,dh=Ht.clone().sub(Wr).normalize(),hq=new THREE.Quaternion().setFromUnitVectors(UP(),dh),k=A2?A2.k:V(-1,0,0),pn=dh.clone().cross(k).normalize();
+  const palm=ball(g,hM,.5,Wr.clone().addScaledVector(dh,a.hand*.3),[.07*rs,a.hand*.5,.03*rs]);palm.quaternion.copy(hq);
+  /* dedos un poco flexionados hacia la palma, puño del guante y pulgar separado */
+  const cf=(28-36*(A2&&A2.abre||0))*R,fd=dh.clone().multiplyScalar(cos(cf)).addScaledVector(pn,sin(cf)).normalize();
+  const kb=Wr.clone().addScaledVector(dh,a.hand*.5);[.92,1,.96,.78].forEach((l,i)=>{const b=kb.clone().addScaledVector(k,sd*(1.5-i)*.017*rs),t=b.clone().addScaledVector(fd,a.hand*.42*l);tube(g,hM,b,t,.0085*rs,10).castShadow=false;ball(g,hM,.0085*rs,t).castShadow=false});
+  const cuff=mesh(g,gc('cuff'+qk(rs),()=>new THREE.CylinderGeometry(.036*rs,.032*rs,.035,18,1,true)),hM);cuff.position.copy(Wr).addScaledVector(dh,-.005);cuff.quaternion.copy(hq);
+  const th0=Wr.clone().addScaledVector(dh,a.hand*.2).addScaledVector(k,sd*.026*rs),th1=Wr.clone().addScaledVector(dh,a.hand*.5).addScaledVector(k,sd*.052*rs).addScaledVector(pn,-.006);
+  caps(g,hM,th0,th1,.015*rs,.012*rs);
+ }
+ return hm;
+}
+
+/* ---------- personaje realista: malla con esqueleto (Microsoft Rocketbox, licencia MIT) ----------
+   Cada hueso se coloca con las mismas articulaciones que calcula pose() o animado(): los ángulos, arcos y puntajes no cambian.
+   La rotación alinea el marco de reposo del hueso (dirección y bisagra) con el de la postura; el largo se ajusta solo
+   a lo largo del hueso (eje X del Biped), para que codo, muñeca y rodilla caigan donde los mide el modelo. */
+const CHEF={src:null,rest:null};
+const CONDUCIDOS=['Pelvis','Spine','Spine1','Spine2','Neck','Head','L_Clavicle','R_Clavicle','L_UpperArm','R_UpperArm','L_Forearm','R_Forearm','L_Hand','R_Hand','L_Thigh','R_Thigh','L_Calf','R_Calf','L_Foot','R_Foot'].map(n=>'Bip01_'+n);
+/* segmento que se tiñe de rojo: 1 tronco, 2 cuello, 3/4 brazo, 5/6 antebrazo, 7/8 mano (izquierda/derecha), 9 piernas */
+function segDe(n){const L=n.includes('_L_');if(/_[LR]_(Hand|Finger)/.test(n))return L?7:8;if(/_[LR]_Forearm/.test(n))return L?5:6;if(/_[LR]_UpperArm/.test(n))return L?3:4;
+ if(/_[LR]_(Thigh|Calf)$/.test(n))return 9;if(/_Neck$/.test(n))return 2;if(/_(Spine\d?|[LR]_Clavicle)$/.test(n))return 1;return 0}
+function cargarChef(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;
+ const falla=e=>console.warn('Personaje no disponible:',e&&e.message||e);
+ new THREE.GLTFLoader().load('chef.glb',g=>{try{const src=g.scene,mallas=[];src.traverse(n=>{if(n.isSkinnedMesh)mallas.push(n)});if(!mallas.length)return;
+  for(const sk of mallas){const geo=sk.geometry,si=geo.attributes.skinIndex,sw=geo.attributes.skinWeight,bones=sk.skeleton.bones,seg=new Float32Array(si.count);
+  const cmp=(at,v,k)=>k===0?at.getX(v):k===1?at.getY(v):k===2?at.getZ(v):at.getW(v);
+  for(let v=0;v<si.count;v++){let mx=-1,b=0;for(let k=0;k<4;k++){const w=cmp(sw,v,k);if(w>mx){mx=w;b=cmp(si,v,k)}}seg[v]=segDe(bones[b].name)}
+  geo.setAttribute('seg',new THREE.BufferAttribute(seg,1));geo.userData.c=1}
+  src.updateMatrixWorld(true);const rest={pos:{},q:{}};
+  src.traverse(n=>{if(!n.isBone)return;rest.pos[n.name]=n.getWorldPosition(new THREE.Vector3());rest.q[n.name]=n.getWorldQuaternion(new THREE.Quaternion())});
+  rest.alto=new THREE.Box3().setFromObject(src).max.y;CHEF.cofia=ajustarCofia(src,mallas);CHEF.src=src;CHEF.rest=rest;rebuild()}catch(e){falla(e)}},undefined,falla)}
+/* cofia: el pelo son los vértices de la cabeza con texel oscuro; se cubre con un elipsoide de malla en el espacio del hueso
+   de la cabeza (X arriba, Y adelante, Z lateral), abierto adelante para dejar la cara libre */
+const COFIA={frente:44*Math.PI/180,nuca:170*Math.PI/180,lado0:60*Math.PI/180,lado1:100*Math.PI/180};
+function ajustarCofia(src,mallas){const hb=src.getObjectByName('Bip01_Head');let sk=null;for(const m of mallas)if(m.material&&m.material.name==='cabeza')sk=m;if(!hb||!sk||!sk.material.map)return null;
+ const im=sk.material.map.image,cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;const cx=cv.getContext('2d');cx.drawImage(im,0,0);const px=cx.getImageData(0,0,cv.width,cv.height).data;
+ const pos=sk.geometry.attributes.position,uv=sk.geometry.attributes.uv,b=new THREE.Box3(),v=new THREE.Vector3(),pelo=[];let n=0;
+ for(let i=0;i<pos.count;i++){const x=Math.min(cv.width-1,Math.max(0,Math.floor(uv.getX(i)*cv.width))),y=Math.min(cv.height-1,Math.max(0,Math.floor(uv.getY(i)*cv.height))),o=(y*cv.width+x)*4;
+  if(px[o]+px[o+1]+px[o+2]>150)continue;v.fromBufferAttribute(pos,i);sk.localToWorld(v);hb.worldToLocal(v);if(v.length()>25)continue;b.expandByPoint(v);pelo.push(v.clone());n++}
+ if(n<50)return null;const c=b.getCenter(new THREE.Vector3()),r=b.getSize(new THREE.Vector3()).multiplyScalar(.5*1.1);
+ /* casquete de borde continuo: para cada rumbo th alrededor del eje de arriba (X), la tela baja hasta el ángulo polar
+    fMax(th). Al frente se detiene en la frente; a los lados baja por delante de la oreja; atrás cubre la nuca. */
+ const NT=120,NV=36,F0=COFIA.frente,F1=COFIA.nuca,sst=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+ const fMax=th=>F0+(F1-F0)*sst(COFIA.lado0,COFIA.lado1,Math.abs(th)),unit=[],idx=[];
+ for(let i=0;i<=NT;i++){const th=-Math.PI+2*Math.PI*i/NT,fm=fMax(th);for(let j=0;j<=NV;j++){const f=fm*j/NV,sf=Math.sin(f),lip=j===NV?1.012:1;unit.push(Math.cos(f)*lip,sf*Math.cos(th)*lip,sf*Math.sin(th)*lip)}}
+ for(let i=0;i<NT;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b2=a+NV+1;idx.push(a,a+1,b2,a+1,b2+1,b2)}
+ /* la tela se ciñe al pelo: en cada dirección, el radio crece hasta el mechón más lejano que cae cerca (el elipsoide no
+    alcanza las esquinas de la caja, y por ahí asomaba el flequillo) */
+ const hu=pelo.map(p=>{const q=new THREE.Vector3((p.x-c.x)/r.x,(p.y-c.y)/r.y,(p.z-c.z)/r.z);return [q.clone().normalize(),q.length()]});
+ const esc=new Float32Array(unit.length/3).fill(1),u=new THREE.Vector3();
+ for(let m=0;m<esc.length;m++){u.set(unit[m*3],unit[m*3+1],unit[m*3+2]).normalize();for(const [d,l] of hu)if(d.dot(u)>.975&&l*1.04>esc[m])esc[m]=l*1.04}
+ for(let pasada=0;pasada<6;pasada++){const e2=esc.slice();for(let i=0;i<=NT;i++)for(let j=0;j<=NV;j++){const m=i*(NV+1)+j,ii=[(i+NT-1)%NT,i,(i+1)%NT];let sum=0,cnt=0;for(const a of ii)for(const jj of [j-1,j,j+1])if(jj>=0&&jj<=NV){sum+=esc[a*(NV+1)+jj];cnt++}e2[m]=Math.max(esc[m]*.97,sum/cnt)}esc.set(e2)}
+ for(let m=0;m<esc.length;m++)for(let a=0;a<3;a++)unit[m*3+a]*=esc[m];
+ const k=[],uvs=[];for(let i=0;i<unit.length;i+=3){k.push(unit[i]*r.x+c.x,unit[i+1]*r.y+c.y,unit[i+2]*r.z+c.z);uvs.push(Math.atan2(unit[i+2],unit[i+1])*2,unit[i]*2)}
+ /* ribete elástico: un tubo a lo largo del borde le da grosor a la tela */
+ const borde=[];for(let i=0;i<NT;i++){const m=i*(NV+1)+NV;borde.push(new THREE.Vector3(k[m*3],k[m*3+1],k[m*3+2]))}
+ const tubo=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(borde,true),NT*2,.28,8,true),tp=tubo.attributes.position,tu=tubo.attributes.uv,base=k.length/3;
+ for(let i=0;i<tp.count;i++){k.push(tp.getX(i),tp.getY(i),tp.getZ(i));uvs.push(tu.getX(i)*40,tu.getY(i))}for(let i=0;i<tubo.index.count;i++)idx.push(base+tubo.index.getX(i));
+ const geo=new THREE.BufferGeometry();geo.setIndex(idx);geo.setAttribute('position',new THREE.Float32BufferAttribute(k,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.computeVertexNormals();geo.userData.c=1;
+ return {geo,n,c:c.toArray().map(x=>+x.toFixed(1)),r:r.toArray().map(x=>+x.toFixed(1))}}
+function instChef(sc){const key='inst_'+sc;if(CHEF[key])return CHEF[key];
+ const root=THREE.SkeletonUtils.clone(CHEF.src),rojo=new Float32Array(10),bone={};
+ root.traverse(n=>{if(n.isBone)bone[n.name]=n;if(n.isSkinnedMesh){n.castShadow=true;n.receiveShadow=true;n.frustumCulled=false;
+  const pat=m0=>{const m=m0.clone();m.envMapIntensity=.75;
+   m.onBeforeCompile=s=>{s.uniforms.rojo={value:rojo};
+    s.vertexShader='attribute float seg;\nuniform float rojo[10];\nvarying float vRojo;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRojo=rojo[int(seg+.5)];');
+    s.fragmentShader='varying float vRojo;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.4,.006,.018),vRojo);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.3,.004,.012)*vRojo;')};return m};n.material=Array.isArray(n.material)?n.material.map(pat):pat(n.material)}});
+ for(const n of CONDUCIDOS)if(bone[n])bone[n].matrixAutoUpdate=false;
+ if(CHEF.cofia&&bone.Bip01_Head){if(!CHEF.matNet){const t=texCanvas(64,64,(x,w,h)=>{x.fillStyle='#f4f5f2';x.fillRect(0,0,w,h);x.strokeStyle='#c9ccc6';x.lineWidth=2;for(let i=-w;i<w*2;i+=8){x.beginPath();x.moveTo(i,0);x.lineTo(i+h,h);x.stroke();x.beginPath();x.moveTo(i,h);x.lineTo(i+h,0);x.stroke()}});t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,3);
+   CHEF.matNet=new THREE.MeshStandardMaterial({map:t,roughness:.95,metalness:0,envMapIntensity:.75,side:THREE.DoubleSide})}
+  /* la parte baja de la cofia cubre la nuca: se tiñe con el cuello (eje X del hueso de la cabeza = arriba) */
+  const mn=CHEF.matNet.clone(),cx=CHEF.cofia.c[0],rx=CHEF.cofia.r[0];mn.onBeforeCompile=s=>{s.uniforms.rojo={value:rojo};
+   s.vertexShader='uniform float rojo[10];\nvarying float vRojo;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\nvRojo=rojo[2]*(1.-smoothstep(${(cx-.45*rx).toFixed(2)},${(cx-.05*rx).toFixed(2)},position.x));`);
+   s.fragmentShader='varying float vRojo;\n'+s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.4,.006,.018),vRojo);').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(.3,.004,.012)*vRojo;')};mn.customProgramCacheKey=()=>'cofiaRojo';
+  const cf=new THREE.Mesh(CHEF.cofia.geo,mn);cf.castShadow=true;cf.receiveShadow=true;bone.Bip01_Head.add(cf)}
+ const fingers=Object.keys(bone).filter(n=>/_[LR]_Finger[1-4]\d?$/.test(n)).map(n=>({b:bone[n],q0:bone[n].quaternion.clone()}));
+ return CHEF[key]={root,rojo,bone,fingers};
+}
+/* marco ortonormal (dirección d, lateral s) → cuaternión que lleva el de reposo al de la postura */
+const _m0=new THREE.Matrix4(),_m1=new THREE.Matrix4();
+function marco(d,s){const x=d.clone().normalize(),z=s.clone().addScaledVector(x,-s.dot(x)).normalize(),y=z.clone().cross(x);return new THREE.Matrix4().makeBasis(x,y,z)}
+function giroMarco(d0,s0,d1,s1){_m0.copy(marco(d0,s0)).invert();_m1.copy(marco(d1,s1)).multiply(_m0);return new THREE.Quaternion().setFromRotationMatrix(_m1)}
+function poseChef(I,p,F,show,arms){
+ const R0=CHEF.rest,a=p.a,s=p.H/R0.alto,rs=p.H/1.67,X=V(1,0,0),rp=n=>R0.pos['Bip01_'+n].clone().multiplyScalar(s),dir=(A,B)=>B.clone().sub(A).normalize();
+ const D={},put=(n,pos,q,sx=1)=>{D['Bip01_'+n]={pos,q:q.clone().multiply(R0.q['Bip01_'+n]),sx}};
+ const qOf=(v)=>new THREE.Quaternion().setFromUnitVectors(UP(),v),u3=V(0,p.u.y,p.u.z),Rt=qOf(u3),hipC=P3(X0,p.hip),pel=rp('Pelvis');
+ const tr=n=>hipC.clone().add(rp(n).sub(pel).applyQuaternion(Rt));
+ /* tronco rígido como en el modelo; la pelvis acompaña la mitad de la flexión */
+ put('Pelvis',hipC,new THREE.Quaternion().slerp(Rt,.5));
+ for(const n of ['Spine','Spine1','Spine2','L_Clavicle','R_Clavicle'])put(n,tr(n),Rt);
+ const nu3=V(0,p.nu.y,p.nu.z),Rn=qOf(nu3),neck=tr('Neck'),yaw=p.yaw||0;
+ put('Neck',neck,Rn);put('Head',neck.clone().add(rp('Head').sub(rp('Neck')).applyQuaternion(Rn)),new THREE.Quaternion().setFromAxisAngle(nu3,yaw).multiply(Rn));
+ /* piernas: cadera, rodilla y tobillo del modelo; el pie queda plano sobre el piso, el tapete o la barra */
+ for(const sd of [-1,1]){const L=sd===1?'L_':'R_',useR=sd===1&&p.legR,kn=useR?p.legR.knee:p.knee,an=useR?p.legR.ank:p.ank;
+  const T=V(X0+rp(L+'Thigh').x,p.hip.y,p.hip.z),K=V(X0+rp(L+'Calf').x,kn.y,kn.z),Ft=V(X0+rp(L+'Foot').x,an.y-a.foot+rp(L+'Foot').y,an.z);
+  const t0=rp(L+'Thigh'),k0=rp(L+'Calf'),f0=rp(L+'Foot');
+  put(L+'Thigh',T,giroMarco(dir(t0,k0),X,dir(T,K),X),T.distanceTo(K)/t0.distanceTo(k0));
+  put(L+'Calf',K,giroMarco(dir(k0,f0),X,dir(K,Ft),X),K.distanceTo(Ft)/k0.distanceTo(f0));
+  put(L+'Foot',Ft,new THREE.Quaternion())}
+ /* brazos: hombro, codo y muñeca de la postura; la bisagra del codo sale del plano brazo-antebrazo */
+ const hm={};
+ for(const sd of [-1,1]){const L=sd===1?'L_':'R_',A2=arms&&arms[sd];
+  const S1=A2?A2.S1:V(X0+sd*a.shW*.42,p.sh.y-.03*p.u.y,p.sh.z-.03*p.u.z),E=A2?A2.E:V(X0+sd*.19*rs,p.el.y,p.el.z),Wr=A2?A2.W:V(X0+sd*.085,p.wr.y,p.wr.z),Ht=A2?A2.Ht:V(X0+sd*.06,p.ht.y,p.ht.z),k=A2?A2.k:V(-1,0,0);
+  hm[sd]=Wr.clone().add(Ht).multiplyScalar(.5);
+  const s0=rp(L+'UpperArm'),e0=rp(L+'Forearm'),w0=rp(L+'Hand'),m0=rp(L+'Finger2'),i0=rp(L+'Finger1'),p0=rp(L+'Finger4');
+  const bis=(d,f)=>{const c=f.clone().cross(d);return c.length()>.05?c.normalize():X.clone()};
+  const d0=dir(s0,e0),f0=dir(e0,w0),b0=bis(d0,f0),d1=dir(S1,E),f1=dir(E,Wr),b1=bis(d1,f1);
+  put(L+'UpperArm',S1,giroMarco(d0,b0,d1,b1),S1.distanceTo(E)/s0.distanceTo(e0));
+  /* mano: dirección hacia la punta de los dedos y eje de los nudillos (del meñique al índice) */
+  const h0=dir(w0,m0),n0=dir(p0,i0),h1=dir(Wr,Ht),n1=k.clone().multiplyScalar(sd),Qh=giroMarco(h0,n0,h1,n1);
+  /* el antebrazo toma la mitad de la pronación que pide la mano: la torsión se reparte y la muñeca no se retuerce */
+  let Qf=giroMarco(f0,b0,f1,b1);const nf=n0.clone().applyQuaternion(Qf),nh=n0.clone().applyQuaternion(Qh),pj=v=>v.addScaledVector(f1,-v.dot(f1)).normalize();
+  const a1=pj(nf),a2=pj(nh),tau=Math.atan2(a1.clone().cross(a2).dot(f1),a1.dot(a2));Qf=new THREE.Quaternion().setFromAxisAngle(f1,tau*.5).multiply(Qf);
+  put(L+'Forearm',E,Qf,E.distanceTo(Wr)/e0.distanceTo(w0));put(L+'Hand',Wr,Qh)}
+ /* dedos algo flexionados; se abren al soltar la pieza */
+ for(const fg of I.fingers){const ab=fg.b.name.includes('_R_')&&arms&&arms[-1]?arms[-1].abre||0:0;fg.b.quaternion.copy(fg.q0).multiply(new THREE.Quaternion().setFromAxisAngle(V(0,0,1),(22-28*ab)*R))}
+ /* matrices: los conducidos se escriben en el espacio de la maniquí; el resto hereda su pose de reposo */
+ const root=I.root,Wm=new Map();root.position.set(0,0,0);root.quaternion.identity();root.scale.setScalar(s);root.updateMatrix();Wm.set(root,root.matrix.clone());
+ root.traverse(n=>{if(n===root)return;const par=Wm.get(n.parent),d=D[n.name];let w;
+  if(d){w=new THREE.Matrix4().compose(d.pos,d.q,V(s*d.sx,s,s));n.matrix.copy(_m0.copy(par).invert().multiply(w))}else{if(n.matrixAutoUpdate)n.updateMatrix();w=par.clone().multiply(n.matrix)}
+  Wm.set(n,w)});
+ /* tinte en vivo, igual que los segmentos de la maniquí simple */
+ const r=I.rojo;r.fill(0);if(show){const ar=arms||{},fa=sd=>(ar[sd]&&ar[sd].F)||F;r[1]=+!!F.t;r[2]=+!!F.n;r[3]=+!!fa(1).s;r[4]=+!!fa(-1).s;r[5]=+!!fa(1).e;r[6]=+!!fa(-1).e;r[7]=+!!fa(1).w;r[8]=+!!fa(-1).w;r[9]=+!!(F.k&&!p.sit)}
+ return hm;
+}
+/* con el personaje cargado se usa; si no (sin conexión o mientras carga), la maniquí simple */
+function cuerpo(g,p,F,show,arms,sc){if(!CHEF.src)return body(g,p,F,show,arms);const I=instChef(sc);g.add(I.root);
+ for(const sd of [-1,1]){if(sd===1&&p.legR)continue;const FL=p.a.footL,gy=p.ank.y-p.a.foot-p.sole,bl=mesh(g,gc('blob',()=>new THREE.PlaneGeometry(1,1)),mats.blob,false);bl.rotation.x=-Math.PI/2;bl.scale.set(.15*p.H/1.67,FL*1.35,1);bl.position.set(X0+sd*p.a.hipW*.27,gy+.002,p.ank.z+FL*.25)}
+ return poseChef(I,p,F,show,arms)}
+
+/* bandeja plana de silicona ~30×20×4 cm con tres cavidades hundidas en forma de rosa */
+const TRAYX=[-.09,0,.09];
+function tray(g,x,y,z){
+ const t=new THREE.Group();g.add(t);t.position.set(x,y,z);
+ const rim=mesh(t,gc('trayRim',()=>{const s=rrect(-.15,-.1,.3,.2,.025);for(const c of TRAYX)s.holes.push(roseAt(new THREE.Path(),c,0,.04));return new THREE.ExtrudeGeometry(s,{depth:.026,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:2,curveSegments:16})}),mats.sil);rim.rotation.x=-Math.PI/2;rim.position.y=.01;
+ const base=mesh(t,gc('trayBase',()=>new THREE.ExtrudeGeometry(rrect(-.15,-.1,.3,.2,.025),{depth:.006,bevelEnabled:true,bevelThickness:.002,bevelSize:.004,bevelSegments:1,curveSegments:16})),mats.sil);base.rotation.x=-Math.PI/2;base.position.y=.002;
+ for(const c of TRAYX){const f=mesh(t,gc('trayIn',()=>new THREE.ShapeGeometry(roseAt(new THREE.Shape(),0,0,.04))),mats.silIn,false);f.rotation.x=-Math.PI/2;f.position.set(c,.0105,0)}
+ return t;
+}
+const pieceGeo=()=>gc('piece',()=>new THREE.ExtrudeGeometry(roseAt(new THREE.Shape(),0,0,.033),{depth:.016,bevelEnabled:true,bevelThickness:.009,bevelSize:.006,bevelSegments:3,curveSegments:8}));
+function piece(g,x,y,z,ry=0){const o=mesh(g,pieceGeo(),mats.piece);o.rotation.set(-Math.PI/2,0,ry);o.position.set(x,y+.009,z);return o}
+/* recipiente de plástico transparente: esquinas redondeadas, paredes inclinadas y borde reforzado */
+function binGeos(h){
+ const n=80,B=rrect(-.15,-.25,.3,.5,.04).getSpacedPoints(n),T=rrect(-.165,-.265,.33,.53,.05).getSpacedPoints(n);
+ const walls=gc('binW'+qk(h),()=>{const pos=[];for(let i=0;i<n;i++){const a=B[i],b=B[i+1],c=T[i],d=T[i+1];pos.push(a.x,0,a.y,b.x,0,b.y,d.x,h,d.y,a.x,0,a.y,d.x,h,d.y,c.x,h,c.y)}const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();return geo});
+ const bottom=gc('binB',()=>new THREE.ShapeGeometry(rrect(-.15,-.25,.3,.5,.04),6));
+ const rim=gc('binR'+qk(h),()=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3(T.slice(0,n).map(p=>V(p.x,h,p.y)),true),120,.006,6,true));
+ return {walls,bottom,rim};
+}
+/* banco semisentado: sillín de silla de montar, mecanismo, columna de gas con fuelle, aro y base de 5 radios con ruedas dobles */
+function stool(g,x,sy,z){
+ const grp=new THREE.Group();g.add(grp);grp.position.set(x,sy+.03,z);grp.rotation.x=15*R;
+ const m=mesh(grp,gc('saddle',()=>{const s=new THREE.Shape();s.moveTo(0,-.12);s.quadraticCurveTo(.06,-.15,.13,-.14);s.quadraticCurveTo(.2,-.1,.17,.0);s.quadraticCurveTo(.14,.09,.065,.15);s.quadraticCurveTo(0,.18,-.065,.15);s.quadraticCurveTo(-.14,.09,-.17,0);s.quadraticCurveTo(-.2,-.1,-.13,-.14);s.quadraticCurveTo(-.06,-.15,0,-.12);return new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:true,bevelThickness:.02,bevelSize:.018,bevelSegments:5,curveSegments:16})}),mats.seat);
+ m.rotation.x=Math.PI/2;m.position.y=-.02;
+ box(grp,mats.seatD,.018,.012,.22,0,-.003,-.01,.005);
+ box(grp,mats.black,.17,.05,.15,0,-.095,-.01,.012);
+ tube(grp,mats.black,V(.085,-.1,.02),V(.16,-.11,.05),.006,8);ball(grp,mats.black,.013,V(.162,-.11,.052));
+ const cTop=sy-.1,bTop=Math.max(.2,sy-.3),ringY=.3;
+ tube(g,mats.chrome,V(x,bTop,z),V(x,cTop,z),.022,24);
+ const bh=bTop-.12,pts=[];for(let i=0;i<=12;i++)pts.push([i%2?.034:.027,i*bh/12]);pts.unshift([0,0]);pts.push([0,bh]);
+ const bel=mesh(g,lathe(pts,24),mats.black);bel.position.set(x,.12,z);
+ mesh(g,lathe([[0,0],[.075,0],[.07,.03],[.03,.12],[0,.12]],24),mats.black).position.set(x,.03,z);
+ cyl(g,mats.black,.036,.04,x,ringY-.02,z,20);
+ const ring=mesh(g,gc('fring',()=>new THREE.TorusGeometry(.2,.011,10,48)),mats.chrome);ring.rotation.x=Math.PI/2;ring.position.set(x,ringY,z);
+ for(let i=0;i<3;i++){const an=(i*120+60)*R;tube(g,mats.chrome,V(x+.034*sin(an),ringY,z+.034*cos(an)),V(x+.2*sin(an),ringY,z+.2*cos(an)),.007,8)}
+ for(let i=0;i<5;i++){const an=i*72*R,ex=x+.28*sin(an),ez=z+.28*cos(an);
+  tube(g,mats.chrome,V(x+.05*sin(an),.1,z+.05*cos(an)),V(ex,.075,ez),.016,12);
+  box(g,mats.black,.03,.04,.03,ex,.06,ez,.006);
+  for(const s of [-1,1]){const w=mesh(g,gc('wheel',()=>new THREE.CylinderGeometry(.024,.024,.012,18)),mats.black);w.rotation.z=Math.PI/2;w.position.set(ex+s*.01,.024,ez+.012)}
+ }
+}
+
+/* ---------- ciclo de la tarea en movimiento ---------- */
+/* recipiente: centro, alto de la pared (m); su cara cercana queda al ras del borde de la mesa */
+const BIN_H={antes:.15,despues:.10},BIN_D=.26;
+const binAt=p=>p.D&&p.I.recipiente?{x:X0-.36,z:p.edge+BIN_D,h:BIN_H.despues}:{x:X0-.62,z:p.edge+.3,h:BIN_H.antes};
+/* El tronco no pasa de la postura crítica más 2°: el movimiento no inventa flexión que no se midió.
+   Fotogramas clave [fase, manos sobre la superficie (cm), manos desde el borde (cm), muñeca (°), tronco y cuello sumados
+   a la postura crítica (°), giro de la cabeza hacia el recipiente (°), avance de la mano derecha hacia él (0–1)].
+   Tomar la pieza de la cavidad → levantarla y desmoldarla → llevarla al recipiente y soltarla → volver.
+   En la fase 0,28 la postura es exactamente la crítica que puntúa RULA. */
+/* Entrega, medida contra la malla del personaje (0 contactos en 100 fases): la muñeca pasa `sobre` m por encima del borde
+   y suelta en el centro del recipiente corrido bx hacia el lado de la trabajadora y bz hacia ella; arc levanta la trayectoria. En el después el recipiente es bajo
+   (10 cm) y la entrega más cercana: así el hombro y el codo no salen de rango en ninguna fase. */
+const F_CRIT=.28,ENTREGA={antes:{sobre:.09,arc:.3,bx:.04,bz:.06},despues:{sobre:.07,arc:.2,bx:.11,bz:.17}};
+function claves(sc){const D=sc==='despues',I=S.intv,b=D&&I.bandeja,y0=b?I.manosD:S.objAlto,z0=b?I.alcanceD:S.alcance,w=S[sc].w,dT=2,dN=D?3:6,g=D?-20:-35,yl=6+(y0-6)*.8;
+ const tomar=[6,z0+2,w*.4,dT,dN,0,0],dejar=[8,z0,w*.25,dT*.6,-4,g,1];
+ return [[0,...tomar],[.2,yl,z0+1,w*.6,dT*.3,dN*.3,0,0],[F_CRIT,y0,z0,w,0,0,0,0],[.36,yl,z0,w*.6,dT*.3,dN*.2,0,0],[.58,...dejar],[.68,...dejar],[.9,...tomar],[1,...tomar]]}
+/* cúbica monótona (Fritsch-Carlson): fluye entre claves y no se pasa de sus valores; en cada extremo la velocidad es cero */
+function enFase(K,f){const n=K.length;let i=0;while(i<n-2&&f>=K[i+1][0])i++;
+ const A=K[i],B=K[i+1],h=B[0]-A[0],u=clamp((f-A[0])/h,0,1),u2=u*u,u3=u2*u;
+ const tg=(k,j)=>{if(k<=0||k>=n-1)return 0;const d0=(K[k][j]-K[k-1][j])/(K[k][0]-K[k-1][0]),d1=(K[k+1][j]-K[k][j])/(K[k+1][0]-K[k][0]);return d0*d1<=0?0:2*d0*d1/(d0+d1)};
+ return A.map((v,j)=>j?(2*u3-3*u2+1)*v+(u3-2*u2+u)*h*tg(i,j)+(3*u2-2*u3)*B[j]+(u3-u2)*h*tg(i+1,j):f)}
+const sm=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+/* brazo de dos segmentos en 3D: el codo sale hacia el polo (abajo, atrás y afuera) */
+function ik(S1,T,l1,l2,pole){const d0=T.clone().sub(S1),d=clamp(d0.length(),Math.abs(l1-l2)+.01,l1+l2-.002),dir=d0.normalize();
+ const x=(l1*l1+d*d-l2*l2)/(2*d),h=Math.sqrt(Math.max(0,l1*l1-x*x)),pv=pole.clone().addScaledVector(dir,-pole.dot(dir)).normalize();
+ return {E:S1.clone().addScaledVector(dir,x).addScaledVector(pv,h),W:S1.clone().addScaledVector(dir,d)}}
+function animado(sc,f){
+ const P=S[sc],K=claves(sc),[,y,z,w,dt,dn,,r]=enFase(K,f),giro=enFase(K,(f+.05)%1)[6],b=pose(sc,{});
+ const p=pose(sc,{P:{t:P.t+dt,n:P.n+dn,w},work:{y:b.surf+y/100,z:b.edge+z/100}});p.yaw=giro*R;
+ const a=p.a,bin=binAt(p),arms={},abajo=V(0,-p.u.y,-p.u.z),frente=V(0,p.f.y,p.f.z);
+ for(const sd of [-1,1]){
+  const S1=V(X0+sd*a.shW*.42,p.sh.y-.03*p.u.y,p.sh.z-.03*p.u.z),T=V(X0+sd*.085,p.work.y+.06,p.work.z-.05);
+  /* entrega: la muñeca pasa SOBRE el borde del recipiente y suelta la pieza desde arriba; nunca entra por la pared */
+  const va=sd===-1&&r>.02;
+  if(va){const rh=1-(1-r)*(1-r),rv=r*r,E0=ENTREGA[sc],B=V(bin.x+E0.bx,p.top+bin.h+E0.sobre,bin.z-E0.bz);T.x+=(B.x-T.x)*rh;T.z+=(B.z-T.z)*rh;T.y+=(B.y-T.y)*rv+E0.arc*r*(1-r)}
+  const {E,W}=ik(S1,T,a.ua,a.fa,V(sd*.3,-1,-.4)),U=E.clone().sub(S1),fo=W.clone().sub(E).normalize();
+  const k=U.clone().cross(fo);if(k.length()<.02)k.set(-1,0,0);k.normalize();
+  const Ht=W.clone().addScaledVector(fo.clone().applyAxisAngle(k,w*R),a.hand);
+  /* tinte en vivo: en el plano lateral, igual que RULA (en la postura crítica coincide con la tabla);
+     camino al recipiente, en 3D: elevación del brazo respecto del tronco y flexión del codo */
+  const s=va?(U.dot(frente)>=0?1:-1)*U.angleTo(abajo)/R:p.ang.s,e=va?U.angleTo(fo)/R:p.ang.e;
+  arms[sd]={S1,E,W,Ht,k,ang:{s,e},abre:sd===-1?sm((f-.6)/.03)*(1-sm((f-.72)/.08)):0,F:{s:!RANGO.s(s),e:!RANGO.e(e),w:!RANGO.w(w)}};
+ }
+ return {p,F:flags(p),arms};
+}
+/* en movimiento, cada segmento en rojo lleva un rótulo con el motivo: su ángulo frente al límite del rango (RANGO) */
+function razon(k,v){const a=Math.round(Math.abs(v));
+ if(k==='n')return v<0?`Cuello ${a}° hacia atrás`:`Cuello ${a}°: más de 20°`;
+ if(k==='t')return `Tronco ${a}°: más de 20°`;
+ if(k==='s')return v<-20?`Brazo ${a}° hacia atrás`:`Brazo ${a}°: más de 20°`;
+ if(k==='e')return v>100?`Codo ${a}°: más de 100°`:`Codo ${a}°: menos de 60°`;
+ return `Muñeca ${a}°: más de 15°`}
+function porQueRojo(m){const p=m.p,A=m.arms,L=[],sd=A[-1].F.s||A[-1].F.e||!(A[1].F.s||A[1].F.e)?-1:1,B=A[sd];
+ if(m.F.n)L.push({p:P3(X0,p.hc),t:razon('n',p.ang.n),c:'r',side:'',k:'n'});
+ if(m.F.t)L.push({p:P3(X0,{y:(p.hip.y+p.sh.y)/2,z:(p.hip.z+p.sh.z)/2}),t:razon('t',p.ang.t),c:'r',side:'',k:'t'});
+ if(B.F.s)L.push({p:B.S1.clone().lerp(B.E,.5),t:razon('s',B.ang.s),c:'r',side:'',k:'s'});
+ if(B.F.e)L.push({p:B.E.clone(),t:razon('e',B.ang.e),c:'r',side:'',k:'e'});
+ if(A[-1].F.w)L.push({p:A[-1].W.clone(),t:razon('w',p.ang.w),c:'r',side:'l',k:'w'});
+ return L}
+/* La maniquí y las piezas que mueve van en su propio subgrupo: en movimiento solo se reconstruye este */
+function figura(man,sc,p,F,show){
+ if(fase===null){cuerpo(man,p,F,show,null,sc);piece(man,X0,p.hm.y-.05,p.hm.z+.01,.2);return}
+ const f=fase,m=animado(sc,f),hm=cuerpo(man,m.p,m.F,show,m.arms,sc),der=hm[-1];
+ man.userData.lab=show&&(S.capa==='postura'||(S.vista==='comparar'&&fig.clientWidth>=640))?porQueRojo(m):[];
+ if(f<.62){const u=sm((f-.34)/.08),q=der.clone().add(hm[1]).multiplyScalar(.5).lerp(der,u);piece(man,q.x,q.y-.05+.005*u,q.z+.01*(1-u),.2)}
+ else if(f<.97){const lp=animado(sc,.62).arms[-1],L1=lp.W.clone().add(lp.Ht).multiplyScalar(.5),u=clamp((f-.62)/.03,0,1),y0=L1.y-.045,y1=p.top+.003;piece(man,L1.x,y0+(y1-y0)*u*u,L1.z,.2)}
+ /* la pieza siguiente ya está en la cavidad mientras la mirada va al recipiente */
+ if(f>=.5)piece(man,X0+TRAYX[1],p.top+(p.D&&p.I.giratoria?.112:0)+.011,p.work.z+.02,.3);
+}
+/* el rojo de los segmentos fuera de rango: con la capa Postura y en Comparar */
+const tinte=()=>S.capa==='postura'||S.vista==='comparar';
+function animar(){const v=S.vista;
+ for(const [g,sc] of [[gA,'antes'],[gB,'despues']]){if(!g||(v!=='comparar'&&v!==sc))continue;
+  const old=g.userData.man;g.remove(old);old.traverse(o=>{if(o.geometry&&!o.geometry.userData.c)o.geometry.dispose()});
+  const n=new THREE.Group();g.add(n);g.userData.man=n;figura(n,sc,g.userData.p,null,tinte())}}
+
+function build(sc){
+ const g=new THREE.Group(),p=pose(sc),a=p.a,F=flags(p),capa=fase===null?S.capa:'nada',lat=S.cam==='lateral',lab=[];g.userData.lab=lab;g.userData.p=p;
+ const L=S.mesaLargo/100,Fd=S.mesaFondo/100,top=p.top,edge=p.edge,I=S.intv,rs=p.H/1.67;
+ /* mesa de acero: cubierta con faldón doblado, patas tubulares, travesaños, entrepaño con borde doblado y niveladores */
+ box(g,mats.steel,L,.03,Fd,0,top-.015,0,.005);
+ for(const zz of [edge+.006,-edge-.006])box(g,mats.steel,L,.04,.012,0,top-.02,zz,.004);
+ for(const xx of [-L/2+.006,L/2-.006])box(g,mats.steel,.012,.04,Fd,xx,top-.02,0,.004);
+ const shY=.2;
+ box(g,mats.steel,L-.07,.012,Fd-.07,0,shY,0,.003);
+ for(const zz of [edge+.04,-edge-.04])box(g,mats.steel,L-.07,.03,.01,0,shY-.012,zz,.003);
+ const lx=L/2-.04,legs=[[-lx,edge+.04],[lx,edge+.04],[-lx,-edge-.04],[lx,-edge-.04]],tel=p.D&&I.dMesa!==0;
+ for(const [x,z] of legs){
+  const oTop=tel?top-.2:top-.03;
+  tube(g,mats.steel,V(x,.045,z),V(x,oTop,z),.02,20);
+  if(tel){const sx=Math.sign(x);tube(g,mats.chrome,V(x,oTop-.05,z),V(x,top-.03,z),.016,20);cyl(g,mats.steelD,.026,.035,x,oTop-.025,z,20);
+   tube(g,mats.black,V(x+sx*.02,oTop-.008,z),V(x+sx*.05,oTop-.008,z),.005,8);ball(g,mats.black,.014,V(x+sx*.056,oTop-.008,z))}
+  mesh(g,lathe([[0,0],[.014,0],[.02,.008],[.021,.02],[.014,.036],[.012,.05],[0,.05]],20),mats.chrome).position.set(x,0,z);
+  const bl=mesh(g,gc('blob',()=>new THREE.PlaneGeometry(1,1)),mats.blob,false);bl.rotation.x=-Math.PI/2;bl.scale.set(.12,.12,1);bl.position.set(x,.002,z);
+ }
+ for(const x of [-lx,lx])tube(g,mats.steel,V(x,shY-.025,edge+.04),V(x,shY-.025,-edge-.04),.013,12);
+ /* tapete antifatiga: caucho perforado con bordes en rampa amarilla */
+ let matZ=p.hip.z+.05;
+ if(p.D&&I.tapete){const mg=new THREE.Group();g.add(mg);mg.position.set(X0,0,matZ);
+  const rp=mesh(mg,gc('ramp',()=>new THREE.CylinderGeometry(Math.SQRT2*.92,Math.SQRT2,1,4,1).rotateY(Math.PI/4)),mats.yel,false);rp.scale.set(.48,.015,.33);rp.position.y=.0075;
+  box(mg,mats.matTop,.86,.004,.58,0,.0145,0,.0015).castShadow=false}
+ /* barra apoyapiés: tubo cromado con dos soportes atornillados a las patas */
+ const barZ=edge+BARZ;
+ if(p.D&&I.apoyapies){tube(g,mats.chrome,V(-lx-.03,.2,barZ),V(lx+.03,.2,barZ),.017,20);for(const s of [-1,1])ball(g,mats.chrome,.019,V(s*(lx+.03),.2,barZ));
+  for(const x of [-lx,lx]){const sx=Math.sign(x);cyl(g,mats.steelD,.027,.05,x,.175,edge+.04,20);
+   box(g,mats.steelD,.022,.026,edge+.04-barZ,x,.2,(barZ+edge+.04)/2,.005);
+   cyl(g,mats.chrome,.024,.012,x,.194,barZ,20);
+   for(const dy of [-.013,.013])tube(g,mats.chrome,V(x+sx*.026,.2+dy,edge+.04),V(x+sx*.034,.2+dy,edge+.04),.006,6)}}
+ let seatP=null;
+ if(p.sit){const sy=p.hip.y-.155*rs,sz=p.hip.z-.04;seatP=V(X0,sy,sz);stool(g,X0,sy,sz);const bl=mesh(g,gc('blob',()=>new THREE.PlaneGeometry(1,1)),mats.blob,false);bl.rotation.x=-Math.PI/2;bl.scale.set(.75,.75,1);bl.position.set(X0,I.tapete?.018:.002,sz)}
+ const wz=p.work.z,ty=top;
+ if(p.D&&I.giratoria){cyl(g,mats.steelD,.07,.1,X0,ty,wz);cyl(g,mats.chrome,.15,.012,X0,ty+.1,wz)}
+ const by=ty+(p.D&&I.giratoria?.112:0);
+ tray(g,X0,by,wz+.02);
+ piece(g,X0+TRAYX[2],by+.011,wz+.02,.3);
+ piece(g,X0+.26,ty,wz-.02,.5);piece(g,X0+.34,ty,wz+.06,1.1);
+ const {x:bx,z:bz,h:bh}=binAt(p);
+ const bin=new THREE.Group();g.add(bin);bin.position.set(bx,ty,bz);const BG=binGeos(bh);
+ mesh(bin,BG.walls,mats.bin,false);const bb=mesh(bin,BG.bottom,mats.bin,false);bb.rotation.x=-Math.PI/2;bb.position.y=.002;mesh(bin,BG.rim,mats.binE,false);
+ piece(bin,-.06,.003,-.12,.4);piece(bin,.05,.003,-.04,1.3);
+ const man=new THREE.Group();g.add(man);g.userData.man=man;figura(man,sc,p,F,tinte());
+ const DK=0x3b3b3b,col=c=>c?0xd7261e:DK,lb=(P,t,c,side,k)=>lab.push({p:P,t,c:c||'',side,k});
+ const legP=p.pie?p.legR.knee:p.knee;
+ if(capa==='postura'&&lat){
+  const gx=X0+.3,ax=X0+.27,t=p.ang.t*R,a1=p.a1,a2=p.a2,ah=p.ah;
+  /* tronco: desde la vertical en la cadera */
+  guide(g,[P3(gx,p.hip),dirPt(gx,p.hip,.42,0)],DK,true);guide(g,[P3(gx,p.hip),P3(gx,p.sh)],col(F.t));arc(g,gx,p.hip,.22,0,t,col(F.t));
+  /* cuello: desde la prolongación del tronco */
+  guide(g,[P3(gx,p.sh),dirPt(gx,p.sh,.3,t)],DK,true);guide(g,[P3(gx,p.sh),P3(gx,p.hc)],col(F.n));arc(g,gx,p.sh,.15,t,(p.ang.t+p.ang.n)*R,col(F.n));
+  /* brazo: desde la línea del tronco hacia abajo (π+t) hasta el brazo (π−a1) */
+  guide(g,[P3(ax,p.sh),dirPt(ax,p.sh,.24,Math.PI+t)],DK,true);arc(g,ax,p.sh,.13,Math.PI+t,Math.PI-a1,col(F.s));
+  /* codo: desde la prolongación del brazo hasta el antebrazo */
+  guide(g,[P3(ax,p.el),dirPt(ax,p.el,.16,Math.PI-a1)],DK,true);arc(g,ax,p.el,.08,Math.PI-a1,Math.PI-a2,col(F.e));
+  /* muñeca: desde la prolongación del antebrazo hasta la mano */
+  guide(g,[P3(ax,p.wr),dirPt(ax,p.wr,.12,Math.PI-a2)],DK,true);arc(g,ax,p.wr,.06,Math.PI-a2,Math.PI-ah,col(F.w));
+  const T=k=>`${NOM[k]} ${angTxt(k,p.ang[k])}`,c=k=>F[k]?'r':'';
+  lb(V(gx,p.hc.y+.02,p.hc.z-.1),T('n'),c('n'),'','n');
+  lb(V(gx,(p.hip.y+p.sh.y)/2-.04,(p.hip.z+p.sh.z)/2-.14),T('t'),c('t'),'','t');
+  lb(V(ax,p.sh.y-.07,p.sh.z-.02),T('s'),c('s'),'','s');
+  lb(V(ax,p.el.y-.03,p.el.z-.02),T('e'),c('e'),'','e');
+  lb(V(ax,p.wr.y+.07,p.wr.z-.02),T('w')+(S.rula[sc].desv?' + desv.':''),c('w')||(S.rula[sc].desv?'r':''),'l','w');
+  if(p.sit)lb(P3(gx,p.knee),'Semisentada','g','','p');
+  else if(p.pie)lb(P3(gx,legP),'Alterna el apoyo','g','','p');
+  else lb(P3(gx,{y:p.knee.y,z:p.knee.z-.06}),`De pie ${fmt(S.horas)} h, sin asiento ni apoyapiés`,'r','','p');
+ }
+ if(capa==='cotas'){
+  const sx=X0-.45,sz=p.hip.z-.3,top0=p.sit?p.hc.y+p.a.head*.5:p.floor+p.sole+p.H;
+  guide(g,[V(sx,p.floor,sz),V(sx,top0,sz)],0x2a1f16);guide(g,[V(sx-.04,top0,sz-.04),V(sx+.04,top0,sz+.04)],0x2a1f16);
+  lb(V(sx,top0-.12,sz),p.sit?`Estatura ${fmt(S.H)} cm (sentada)`:`Estatura ${fmt(S.H)} cm`);
+  const mx=-L/2+.02,mz=-edge-.03;guide(g,[V(mx,0,mz),V(mx,top,mz)],0x2a1f16);guide(g,[V(mx-.04,top,mz),V(mx+.04,top,mz)],0x2a1f16);
+  lb(V(mx,top*.5,mz),`Mesa ${fmt(top*100)} cm`);
+  ball(g,mats.work,.014,V(X0,p.work.y,p.work.z));
+  lb(V(X0,p.work.y+.05,p.work.z+.06),`Manos ${fmt(p.work.y*100)} cm`,'','l');
+  const B=BANDA[S.tarea],y0=p.elbowY+B[0]/100,y1=p.elbowY+B[1]/100;
+  const bz=p.hip.z-.48,bxx=X0+.35;const bd=mesh(g,new THREE.BoxGeometry(.3,y1-y0,.3),mats.band,false);bd.position.set(bxx,(y0+y1)/2,bz);bd.userData.guia=true;
+  guide(g,[V(-L/2,p.surf,-edge),V(L/2,p.surf,-edge)],0x2a1f16,true);
+  guide(g,[V(bxx,p.surf,edge),V(bxx,p.surf,bz)],0x2a1f16,true);
+  lb(V(bxx,(y0+y1)/2+.12,bz),`Manos recomendadas ${cm(y0*100)}–${cm(y1*100)} cm`,'g');
+  if(lat){const rx=X0+.3,z0=.55;guide(g,[V(rx,.004,z0),V(rx,.004,z0-1)],0x2a1f16);for(let i=0;i<=10;i++)guide(g,[V(rx,.004,z0-i/10),V(rx,.004+(i%5?.025:.05),z0-i/10)],0x2a1f16);lb(V(rx,.09,z0-.5),'1 m')}
+  else{const rz=Fd/2+.45;guide(g,[V(-1,.003,rz),V(0,.003,rz)],0x2a1f16);for(let i=0;i<=10;i++)guide(g,[V(-1+i/10,.003,rz),V(-1+i/10,.003,rz+(i%5?.025:.05))],0x2a1f16);lb(V(-.5,.01,rz+.08),'1 m')}
+ }
+ if(capa==='mejoras'){
+  const above=V(X0,p.hc.y+.3,p.hc.z-.05);
+  if(!p.D){
+   lb(V(X0+.1,p.hc.y,p.hc.z-.08),'Postura · cuello y tronco flexionados','r');
+   lb(V(X0+.15,legP.y,legP.z-.06),`Postura · de pie ${fmt(S.horas)} h sin apoyo`,'r');
+   lb(V(X0+.1,p.wr.y-.1,p.wr.z),'Repetitividad · manos y muñecas','y','l');
+   lb(above,'Organización · sin pausas ni rotación','b');
+  }else{
+   if(p.sit)lb(V(X0+.2,seatP.y+.03,seatP.z-.12),'Ingeniería · banco semisentado','g');
+   if(I.dMesa!==0)lb(V(L/2-.04,top-.12,-edge-.04),`Ingeniería · mesa a ${fmt(top*100)} cm`,'g');
+   if(I.tapete)lb(V(X0+.45,.02,matZ+.3),'Ingeniería · tapete antifatiga','g');
+   if(I.apoyapies)lb(V(L/2-.25,.2,edge+BARZ),'Ingeniería · barra apoyapiés','g');
+   if(I.bandeja)lb(V(X0,p.surf+.03,p.work.z+.12),'Ingeniería · bandeja apoyada en la mesa','g','l');
+   if(I.calzado)lb(V(X0+.1,p.ank.y-a.foot*.6,p.ank.z+a.footL*.45),'EPP · calzado con plantilla amortiguadora','g');
+   if(I.pausas)lb(above,`Administrativo · pausa ${fmt(S.pausaDur)} min cada ${fmt(S.pausaCada)} min y rotación`,'g');
+  }
+ }
+ lab.length=Math.min(lab.length,7);
+ return g;
+}
+function dispose(g){if(!g)return;scene.remove(g);g.traverse(o=>{if(o.geometry&&!o.geometry.userData.c)o.geometry.dispose()})}
+
+/* ---------- cámara ---------- */
+let apilado=false;
+const TRES={p:[2.7,1.95,2.5],t:[.05,.9,-.45],f:34},TGT=[X0,.9,-.32],FOV=18;
+function frame(aspect){
+ if(free)return;
+ /* 3/4: en pantallas verticales la cámara retrocede sobre la misma diagonal para que quepan mesa y maniquí */
+ if(S.cam==='tres'){const k=Math.min(1.45,Math.max(1,1.15/aspect)),t=V(...TRES.t);if(aspect<1)t.x+=.12;cam.position.set(...TRES.p).sub(V(...TRES.t)).multiplyScalar(k).add(t);cam.fov=TRES.f;cam.lookAt(t);ctl.target.copy(t);return}
+ /* En pantallas verticales se cierra el ancho y el centro se corre hacia la mesa: la maniquí crece sin cortarse */
+ const nar=aspect<1,th=Math.tan(FOV*R/2),d=Math.max((apilado?1.9:2.15)/(2*th),(nar?1.68:1.9)/(2*th*aspect)),T=V(TGT[0],TGT[1],TGT[2]+(nar&&S.cam==='lateral'?.05:0));
+ cam.fov=FOV;
+ if(S.cam==='lateral')cam.position.set(T.x+d,T.y,T.z);else cam.position.set(T.x,T.y,T.z+d);
+ cam.lookAt(T);ctl.target.copy(T);
+}
+function setCam(k){S.cam=k;free=false;if($('#bVista'))$('#bVista').hidden=true;
+ if(k==='tres'){cam.position.set(...TRES.p);ctl.target.set(...TRES.t);cam.fov=TRES.f;cam.updateProjectionMatrix();ctl.update()}
+ syncButtons();save();rebuild()}
+
+function project(g,ox,oy,w,h){const out=[],cw=7.1,man=g.userData.man,src=fase!==null&&man&&man.userData.lab?g.userData.lab.concat(man.userData.lab):g.userData.lab;
+ for(const l of src){const v=l.p.clone().project(cam);if(v.z>1||v.x<-1.2||v.x>1.2)continue;
+  const px=ox+(v.x+1)/2*w,py=oy+(1-v.y)/2*h,lw=l.t.length*cw+16+(l.k?16:0);
+  let x=l.side==='l'?px-lw-8:px+8;x=Math.max(ox+6,Math.min(x,ox+w-lw-6));
+  out.push({x,y:Math.max(oy+50,Math.min(py,oy+h-22)),t:l.t,c:l.c,w:lw,k:l.k})}
+ out.sort((a,b)=>a.y-b.y);
+ const placed=[];
+ const hit=l=>placed.some(o=>Math.abs(o.y-l.y)<(o.h||24)&&l.x<o.x+o.w&&o.x<l.x+l.w),lim=oy+h-22;
+ /* se empuja hacia abajo; si eso lo saca del cuadro, se prueba hacia arriba */
+ for(const l of out){const y0=l.y;let n=0;while(n<14&&hit(l)){l.y+=25;n++}if(l.y>lim){l.y=Math.min(y0,lim);n=0;while(n<14&&hit(l)){l.y-=25;n++}}placed.push(l)}
+ return out}
+let lastW=0,lastH=0;
+function render(){need=false;if(!renderer||!gA||!gB)return;
+ /* setSize vacía el lienzo: solo cuando cambia el tamaño */
+ const W=fig.clientWidth,Hh=fig.clientHeight;if(W!==lastW||Hh!==lastH){renderer.setSize(W,Hh,false);lastW=W;lastH=Hh}let L=[];const badges=[];
+ kit.visible=S.cam==='tres'||S.cocina;
+ /* oy se mide desde arriba, en píxeles CSS; el viewport de WebGL se mide desde abajo */
+ const pass=(g,ox,oy,w,h)=>{gA.visible=g===gA;gB.visible=g===gB;cam.aspect=w/h;frame(cam.aspect);cam.updateProjectionMatrix();const vy=Hh-oy-h;renderer.setViewport(ox,vy,w,h);renderer.setScissor(ox,vy,w,h);renderer.setScissorTest(true);renderer.render(scene,cam);L=L.concat(project(g,ox,oy,w,h))};
+ const tag=sc=>`${sc==='antes'?'Antes':'Después'} · RULA ${rula(sc).fin}`,ahora=sc=>fase===null||S.vista==='comparar'||S.capa==='postura'?'':enRojo(sc,fase);
+ let split=null;apilado=S.vista==='comparar'&&W<640;
+ if(S.vista==='comparar'){
+  if(W<640){const h=Math.floor(Hh/2);pass(gA,0,0,W,h);pass(gB,0,h,W,Hh-h);badges.push({x:10,y:10,t:tag('antes'),s:ahora('antes')},{x:10,y:h+10,t:tag('despues'),s:ahora('despues')});split={x:0,y:h-1,w:W,h:2}}
+  else{const w=Math.floor(W/2);pass(gA,0,0,w,Hh);pass(gB,w,0,W-w,Hh);badges.push({x:10,y:10,t:tag('antes'),s:ahora('antes')},{x:w+10,y:10,t:tag('despues'),s:ahora('despues')});split={x:w-1,y:0,w:2,h:Hh}}
+ }else{const sc=S.vista==='antes'?'antes':'despues';pass(sc==='antes'?gA:gB,0,0,W,Hh);badges.push({x:10,y:10,t:tag(sc),s:ahora(sc)})}
+ lastLabels=L;lastLabels.badges=badges;lastLabels.split=split;
+ labs.innerHTML=(split?`<div class="split" style="left:${split.x}px;top:${split.y}px;width:${split.w}px;height:${split.h}px"></div>`:'')+badges.map(b=>`<div class="badge" style="left:${b.x}px;top:${b.y}px">${esc(b.t)}${b.s?`<small>${esc(b.s)}</small>`:''}</div>`).join('')+L.map(l=>l.k?`<button class="lab ${l.c} tap${fichaK===l.k?' on':''}" data-seg="${l.k}" aria-expanded="${fichaK===l.k}" aria-controls="ficha" style="left:${l.x.toFixed(1)}px;top:${l.y.toFixed(1)}px">${esc(l.t)}<i aria-hidden="true">›</i></button>`:`<span class="lab ${l.c}" style="left:${l.x.toFixed(1)}px;top:${l.y.toFixed(1)}px">${esc(l.t)}</span>`).join('');
+ aviso.hidden=fichaVista||!L.some(l=>l.k);
+}
+function req(){if(!need){need=true;requestAnimationFrame(render)}}
+/* Movimiento: bucle de requestAnimationFrame solo mientras se reproduce, a unos 30 cuadros por segundo.
+   Arranca y se detiene en la postura crítica; al pausar vuelven los rótulos y las guías */
+const bPlay=$('#bPlay'),rFase=$('#rFase'),aviso=$('#aviso'),sinMov=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=0,raf=0,ultimo=0,corre=false,lento=true;const LENTO=3,dur=()=>Math.max(1,S.cicloSeg)*(lento?LENTO:1);
+/* fase === null: postura crítica quieta, con rótulos y arcos; con fase: el ciclo, corriendo o detenido en la barra */
+const MOMENTOS=[[.14,'toma la pieza'],[.45,'desmolda: la postura que evalúa RULA'],[.76,'entrega la pieza al recipiente'],[1.01,'vuelve a la bandeja']];
+const momento=f=>MOMENTOS.find(m=>f<m[0])[1];
+function marcar(){const f=fase===null?F_CRIT:fase;if(!corre)rFase.value=Math.round(f*1000);rFase.setAttribute('aria-valuetext',fase===null?'Postura crítica, quieta: '+momento(F_CRIT):momento(f));
+ document.querySelectorAll('.hitos button').forEach(b=>{const v=b.dataset.f==='crit'?F_CRIT:+b.dataset.f;b.classList.toggle('ya',fase!==null&&f>=v)})}
+function play(on){cancelAnimationFrame(raf);corre=on;
+ if(on){if(fase===null)fase=F_CRIT;t0=performance.now()-fase*dur()*1000;ultimo=0;raf=requestAnimationFrame(tick)}else fase=null;
+ bPlay.setAttribute('aria-pressed',on);bPlay.setAttribute('aria-label',on?'Pausar y volver a la postura evaluada':'Ver el ciclo en movimiento');
+ bPlay.innerHTML=on?'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.2" height="11" rx=".8" fill="currentColor"/><rect x="8.3" y="1.5" width="3.2" height="11" rx=".8" fill="currentColor"/></svg>':'<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l9.5-5.5z" fill="currentColor"/></svg>';marcar();rebuild()}
+function tick(ts){if(!corre)return;raf=requestAnimationFrame(tick);if(ts-ultimo<28)return;ultimo=ts;
+ fase=(((ts-t0)/1000/dur())%1+1)%1;rFase.value=Math.round(fase*1000);if(ts-(tick.m||0)>250){tick.m=ts;marcar()}animar();render()}
+/* detenerse en cualquier momento del ciclo; cerca del desmoldeo vuelve a la postura evaluada, con sus rótulos */
+function irFase(f){const era=fase===null;cancelAnimationFrame(raf);corre=false;fase=f;bPlay.setAttribute('aria-pressed',false);
+ bPlay.innerHTML='<svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.5v11l9.5-5.5z" fill="currentColor"/></svg>';bPlay.setAttribute('aria-label','Seguir el ciclo desde aquí');
+ marcar();if(era)rebuild();else{animar();render()}}
+bPlay.addEventListener('click',()=>play(!corre));
+const bLento=$('#bLento');bLento.addEventListener('click',()=>{lento=!lento;bLento.setAttribute('aria-pressed',lento);if(corre&&fase!==null)t0=performance.now()-fase*dur()*1000});
+rFase.addEventListener('input',()=>irFase(rFase.value/1000));
+rFase.addEventListener('change',()=>{if(Math.abs(rFase.value/1000-F_CRIT)<.03)play(false)});
+document.querySelector('.hitos').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='crit')play(false);else irFase(+b.dataset.f)});
+/* segmentos en rojo en este instante del ciclo: los mismos cortes que el tinte */
+function enRojo(sc,f){const m=animado(sc,f),A=m.arms,r=[m.F.n&&'cuello',m.F.t&&'tronco',(A[1].F.s||A[-1].F.s)&&'brazo',(A[1].F.e||A[-1].F.e)&&'codo',A[-1].F.w&&'muñeca'].filter(Boolean);
+ return r.length?'En rojo ahora: '+lista(r):'Ahora: ningún segmento en rojo'}
+let rbq=false;function rebuild(){if(rbq)return;rbq=true;requestAnimationFrame(()=>{rbq=false;if(!scene){readouts();return}dispose(gA);dispose(gB);gA=build('antes');gB=build('despues');scene.add(gA,gB);readouts();req()})}
+
+function init3d(){
+ if(!window.THREE||!THREE.OrbitControls){$('#loading').textContent='No se pudo cargar el motor 3D. Revisa la conexión y recarga.';return}
+ renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:false});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ fig.prepend(renderer.domElement);$('#loading').remove();
+ scene=new THREE.Scene();scene.background=new THREE.Color(0xdcdad1);scene.fog=new THREE.Fog(0xdcdad1,8,12.5);
+ const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;pm.dispose();
+ scene.add(new THREE.HemisphereLight(0xffffff,0xc9c2b4,.25));
+ const sun=new THREE.DirectionalLight(0xffffff,1.25);sun.position.set(1.8,3.6,2.2);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-2.5,right:2.5,top:2.5,bottom:-2.5,near:.5,far:9});sun.shadow.normalBias=.02;sun.shadow.bias=-.0001;scene.add(sun);
+ const fill=new THREE.DirectionalLight(0xfff4e6,.45);fill.position.set(3,1.4,-.8);scene.add(fill);
+ const side=new THREE.DirectionalLight(0xfff6ea,.4);side.position.set(-3,2.4,.4);scene.add(side);
+ cam=new THREE.PerspectiveCamera(FOV,1,.05,60);ctl=new THREE.OrbitControls(cam,renderer.domElement);ctl.enableDamping=false;ctl.maxPolarAngle=Math.PI*.5;
+ let arrastre=false;ctl.addEventListener('change',()=>{if(arrastre&&!free){free=true;giro()}req()});
+ ctl.addEventListener('start',()=>{arrastre=true;if(!(paso<0||$('#dExp').open)){const o=cam.position.clone().sub(ctl.target),f=Math.acos(clamp(o.y/o.length(),-1,1));ctl.minPolarAngle=ctl.maxPolarAngle=f}});ctl.addEventListener('end',()=>{arrastre=false});
+ initMats();env=buildEnv();scene.add(env);cargarChef();
+ new ResizeObserver(req).observe(fig);giro();$('#ciclo').hidden=false;marcar();
+ setCam(S.cam);
+}
+
+/* ---------- tablero ---------- */
+function board(){
+ const ra=rula('antes'),rd=rula('despues'),pa=ra.p,pd=rd.p,Fa=flags(pa),Fd=flags(pd);
+ const cell=(ok,html,neu)=>`<td class="${ok?(neu?'neu':'good'):'bad'}">${html}</td>`;
+ const dv=(k,sc)=>k==='w'&&S.rula[sc].desv?' + desviación':'',nomF=k=>k==='e'?'Antebrazo (codo)':NOM[k];
+ const angRow=(k,pk)=>`<tr data-seg="${k}"${fichaK===k?' class="foco"':''}><th scope="row">${nomF(k)}</th>${cell(!Fa[k]&&!dv(k,'antes'),`<b>${angTxt(k,pa.ang[k])}${dv(k,'antes')}</b><span class="pt">puntaje ${ra[pk]}</span>`,true)}${cell(!Fd[k]&&!dv(k,'despues'),`<b>${angTxt(k,pd.ang[k])}${dv(k,'despues')}</b><span class="pt">puntaje ${rd[pk]}</span>`)}</tr>`;
+ const B=BANDA[S.tarea],rec=p=>[p.elbowY*100+B[0],p.elbowY*100+B[1]],inR=p=>{const [a,b]=rec(p);return p.work.y*100>=a-.5&&p.work.y*100<=b+.5};
+ const mesa=p=>{const [a,b]=rec(p);return `<b>${cm(p.work.y*100)} cm</b> <span class="u">(${cm(p.work.y*100-p.surf*100)} cm sobre la mesa de ${fmt(p.surf*100)} cm; manos recomendadas: ${cm(a)}–${cm(b)} cm)</span>`};
+ const I=S.intv,piD=pd.sit?'Semisentada':pd.pie?'Alterna en apoyapiés':'De pie, apoyo bilateral';
+ const sc=(t,r)=>`<div class="sc ${r.fin<=2?'good':r.fin<=4?'mid':'bad'}"><small>${t}</small><b>${r.fin}</b><span>Nivel de acción ${NAC(r.fin)}: ${NIVEL(r.fin).toLowerCase()}</span></div>`;
+ $('#sum').innerHTML=sc('Antes',ra)+'<span class="arr" aria-hidden="true">→</span>'+sc('Después (proyectado)',rd);
+ $('#board').innerHTML=`<table><thead><tr><th scope="col">Segmento</th><th scope="col">Antes</th><th scope="col">Después</th></tr></thead><tbody>
+ ${angRow('n','cuello')}${angRow('t','tronco')}${angRow('s','brazo')}${angRow('e','ante')}${angRow('w','mun')}
+ <tr data-seg="p"${fichaK==='p'?' class="foco"':''}><th scope="row">Piernas</th>${cell(false,`<b>De pie, apoyo bilateral</b><span class="pt">puntaje ${ra.piernas}</span>`)}${cell(pd.sit||pd.pie,`<b>${piD}</b><span class="pt">puntaje ${rd.piernas}</span>`)}</tr>
+ <tr><th scope="row">Tiempo de pie</th>${cell(false,`<b>${fmt(S.horas)} h en la jornada</b>`)}${cell(S.pieCont<=60,`<b>${fmt(S.pieCont)} min seguidos como máximo</b> <span class="u">(propuesta)</span>`)}</tr>
+ <tr><th scope="row">Pausas</th>${cell(false,'<b>Sin pausas programadas</b>')}${I.pausas?cell(true,`<b>${fmt(S.pausaDur)} min cada ${fmt(S.pausaCada)} min</b>`):cell(false,'<b>Sin pausas programadas</b>')}</tr>
+ <tr><th scope="row">Altura de las manos</th>${cell(inR(pa),mesa(pa))}${cell(inR(pd),mesa(pd))}</tr>
+ </tbody></table>`;
+ return {ra,rd};
+}
+
+/* ---------- cajón de edición ---------- */
+const NUM=[['H','Estatura','cm',140,195,1],['mesaAlto','Alto de la mesa','cm',60,120,.5],['mesaLargo','Largo de la mesa','cm',80,300,1],['mesaFondo','Fondo de la mesa','cm',40,120,1],['dist','Abdomen al borde de la mesa','cm',0,40,1],['alcance','Borde al punto de trabajo','cm',5,60,1],['objAlto','Altura de las manos sobre la mesa','cm',0,40,.5]];
+const ANG=[['t','Tronco (flexión +)',-20,90],['n','Cuello (flexión +)',-30,60],['s','Brazo (flexión +)',-45,150],['e','Codo (flexión)',0,150],['w','Muñeca (flexión + / extensión −)',-60,60],['k','Rodillas (flexión)',0,90]];
+const MODS=[['elev','Hombro elevado'],['abd','Brazo separado del cuerpo'],['apoyo','Brazo apoyado o la persona se recuesta'],['cruce','Antebrazo cruza la línea media o sale al lado'],['desv','Muñeca desviada hacia un lado'],['giroM','Muñeca girada al extremo'],['giroN','Cuello girado o inclinado de lado'],['giroT','Tronco girado o inclinado de lado'],['musc','Postura sostenida más de 1 min o repetida más de 4 veces por minuto']];
+const idOf=p=>'i-'+p.replaceAll('.','-');
+function row(path,label,unit,min,max,step,medKey,dis){const v=get(path),m=medKey&&!S.med[medKey];
+ return `<div class="row"><label for="${idOf(path)}">${label}</label><span class="val"><input type="number" id="${idOf(path)}" class="${m?'prov':''}" data-k="${path}" value="${v}" min="${min}" max="${max}" step="${step}" ${dis?'disabled':''}><span class="u">${unit}</span></span>${medKey?`<label class="med"><input type="checkbox" data-m="${medKey}" ${S.med[medKey]?'checked':''}>medido</label>`:'<span></span>'}<input type="range" aria-label="${label}" data-k="${path}" value="${v}" min="${min}" max="${max}" step="${step}" ${dis?'disabled':''}></div>`}
+const chk=(path,label)=>`<label class="chk"><input type="checkbox" data-k="${path}" ${get(path)?'checked':''}><span>${label}</span></label>`;
+function panel(){
+ const sc=S.edit,P=S[sc],I=S.intv,Mo=S.rula[sc],tabs=`<div class="tabs"><button class="chip" data-edit="antes" aria-pressed="${sc==='antes'}">Antes</button><button class="chip" data-edit="despues" aria-pressed="${sc==='despues'}">Después</button></div>`;
+ $('#panel').innerHTML=`<p class="note">Los recuadros punteados son valores provisionales hasta que los midan. Medidos: <b id="bMed">0 de 14</b>.</p>
+ <div class="ed">
+ <section><h3>Trabajadora y mesa</h3>
+  ${NUM.map(n=>row(n[0],n[1],n[2],n[3],n[4],n[5],n[0])).join('')}
+  <div class="row"><label for="i-tarea">Tipo de trabajo</label><span></span><span></span><select id="i-tarea" data-k="tarea" data-t="s" style="grid-column:1/-1">${Object.entries(BANDA).map(([k,b])=>`<option value="${k}" ${S.tarea===k?'selected':''}>Trabajo ${b[2]}</option>`).join('')}</select></div>
+  <div class="read" id="rAnt"></div>
+ </section>
+ <section><h3>Ángulos de la postura</h3>${tabs}
+  <p class="note">${sc==='antes'?'Situación actual: ángulos medidos en el video.':'Puesto intervenido: la postura que permiten las mejoras.'}</p>
+  ${chk(sc+'.auto','Brazos calculados para alcanzar el punto de trabajo')}
+  ${ANG.map(([k,l,mi,ma])=>(k==='k'&&sc==='despues'&&I.postura==='semi')?'':row(sc+'.'+k,l,'°',mi,ma,1,sc==='antes'?'a'+k:null,P.auto&&(k==='s'||k==='e'))).join('')}
+  <div class="read" id="rPos"></div>
+ </section>
+ <section><h3>Ajustes de RULA · ${sc==='antes'?'antes':'después'}</h3>
+  <p class="note">Marquen lo que se ve en el video. Cambian con la pestaña Antes o Después.</p>
+  ${MODS.map(([k,l])=>chk(`rula.${sc}.${k}`,l)).join('')}
+  <div class="row"><label for="i-carga">Carga o fuerza</label><span></span><span></span><select id="i-carga" data-k="rula.${sc}.carga" style="grid-column:1/-1">${['Menos de 2 kg, de vez en cuando','2 a 10 kg, de vez en cuando','2 a 10 kg sostenida o repetida','Más de 10 kg, o golpes'].map((t,i)=>`<option value="${i}" ${+Mo.carga===i?'selected':''}>${t} (+${i})</option>`).join('')}</select></div>
+  <div class="read" id="rRula"></div>
+ </section>
+ <section><h3>Mejoras del después</h3>
+  <div class="row"><label for="i-post">Postura del después</label><span></span><span></span><select id="i-post" data-k="intv.postura" data-t="s" style="grid-column:1/-1"><option value="semi" ${I.postura==='semi'?'selected':''}>Semisentada en el banco</option><option value="pie" ${I.postura==='pie'?'selected':''}>De pie, alternando un pie en el apoyapiés</option></select></div>
+  ${I.postura==='semi'?row('intv.alfa','Inclinación del muslo (desde la vertical)','°',25,70,1):''}
+  ${row('intv.dMesa','Ajuste de altura de la mesa','cm',-30,30,.5)}
+  ${chk('intv.tapete','Tapete antifatiga (1,5 cm)')}
+  ${chk('intv.apoyapies','Barra apoyapiés a 20 cm')}
+  ${chk('intv.calzado','Calzado cerrado antideslizante')}
+  ${chk('intv.pausas','Pausas programadas y rotación de tareas')}
+  ${chk('intv.bandeja','Bandeja apoyada sobre la mesa: se desmolda sin levantar la pieza')}
+  ${I.bandeja?row('intv.manosD','Altura de las manos sobre la mesa (después)','cm',0,40,.5)+row('intv.alcanceD','Borde al punto de trabajo (después)','cm',5,60,1):''}
+  ${chk('intv.recipiente','Recipiente bajo (10 cm) dentro del alcance cercano')}
+  ${chk('intv.giratoria','Base giratoria para decorar')}
+ </section>
+ <section><h3>Tiempos y pausas</h3>
+  ${row('horas','Horas de pie en la jornada (antes)','h',1,12,.5)}
+  ${row('pieCont','Tiempo de pie continuo (después, propuesta)','min',5,120,5)}
+  ${row('pausaDur','Duración de cada pausa','min',1,20,1)}
+  ${row('pausaCada','Una pausa cada','min',20,120,5)}
+  ${row('cicloSeg','Duración de un ciclo (una pieza)','s',1,20,.5,'cicloSeg')}
+ </section>
+ </div>`;
+ readouts();
+}
+function readouts(){
+ board();tour();
+ const rA=$('#rAnt'),rP=$('#rPos'),rR=$('#rRula');if(!rA)return;
+ rA.innerHTML=`<div><span>Codo, de pie</span><b>${fmt((.53+.288-.186)*S.H)} cm</b></div><div><span>Hombro</span><b>${fmt(.818*S.H)} cm</b></div><div><span>Ojos</span><b>${fmt(.936*S.H)} cm</b></div>`;
+ const sc=S.edit,p=pose(sc),B=BANDA[S.tarea],y0=p.elbowY*100+B[0],y1=p.elbowY*100+B[1],wy=p.surf*100;
+ const dif=wy<y0-.05?`${fmt(y0-wy)} cm por debajo`:wy>y1+.05?`${fmt(wy-y1)} cm por encima`:'dentro del rango';
+ const F=flags(p),fuera=['t','n','s','e','w'].filter(k=>F[k]).length;
+ rP.innerHTML=`<div><span>Superficie de trabajo</span><b>${fmt(wy)} cm</b></div>
+ <div><span>Recomendada, trabajo ${esc(B[2].split(' ')[0])}</span><b>${fmt(y0)}–${fmt(y1)} cm</b></div>
+ <div><span>Superficie frente a la recomendada</span><b class="st ${dif==='dentro del rango'?'good':'bad'}">${dif}</b></div>
+ <div><span>Alcance de las manos</span><b class="st ${p.falta>0||(!p.P.auto&&p.gap>.08)?'bad':'good'}">${p.P.auto?(p.falta>0?`no alcanza: faltan ${fmt(p.falta*100)} cm`:'alcanza el punto'):(p.gap>.08?`a ${fmt(p.gap*100)} cm del punto`:'alcanza el punto')}</b></div>
+ <div><span>Segmentos fuera de rango</span><b class="st ${fuera?'bad':'good'}">${fuera} de 5</b></div>`;
+ const r=rula(sc);
+ rR.innerHTML=`<div><span>Brazo · antebrazo · muñeca · giro</span><b>${r.brazo} · ${r.ante} · ${r.mun} · ${r.giro}</b></div>
+ <div><span>Puntaje A (tabla A)</span><b>${r.A}</b></div>
+ <div><span>Cuello · tronco · piernas</span><b>${r.cuello} · ${r.tronco} · ${r.piernas}</b></div>
+ <div><span>Puntaje B (tabla B)</span><b>${r.B}</b></div>
+ <div><span>C = A + uso muscular + carga</span><b>${r.C}</b></div>
+ <div><span>D = B + uso muscular + carga</span><b>${r.D}</b></div>
+ <div><span>RULA final</span><b>${r.fin}</b></div>`;
+ for(const k of ['s','e']){document.querySelectorAll(`[data-k="${sc}.${k}"]`).forEach(i=>i.value=S[sc][k])}
+ const keys=[...NUM.map(n=>n[0]),...ANG.map(n=>'a'+n[0]),'cicloSeg'],bm=$('#bMed');if(bm)bm.textContent=`${keys.filter(k=>S.med[k]).length} de ${keys.length}`;
+}
+
+/* ---------- ficha de un segmento: por qué puntúa ----------
+   Los cortes son los de rula(): si cambian allá, cambian aquí. En rojo, los tramos que el modelo pinta de rojo (RANGO). */
+let fichaK=null,fichaVista=false,quizR=null;try{fichaVista=localStorage.getItem('pp-ficha-vista')==='1'}catch(e){}
+const CORTES={
+ n:{nom:'Cuello',tab:'B',pk:'cuello',v:p=>p.ang.n,min:-10,max:50,c:[[-10,0,4,'menos de 0°'],[0,10,1,'0–10°'],[10,20,2,'10–20°'],[20,50,3,'más de 20°']],mod:M=>[M.giroN&&'+1 por girar o inclinar el cuello de lado']},
+ t:{nom:'Tronco',tab:'B',pk:'tronco',v:p=>p.ang.t,min:0,max:70,c:[[0,5,1,'0–5°'],[5,20,2,'5–20°'],[20,60,3,'20–60°'],[60,70,4,'+60°']],mod:M=>[M.giroT&&'+1 por girar o inclinar el tronco de lado']},
+ s:{nom:'Brazo',tab:'A',pk:'brazo',v:p=>p.ang.s,min:-30,max:100,c:[[-30,-20,2,'−20°'],[-20,20,1,'±20°'],[20,45,2,'20–45°'],[45,90,3,'45–90°'],[90,100,4,'+90°']],mod:M=>[M.elev&&'+1 por el hombro elevado',M.abd&&'+1 por el brazo separado',M.apoyo&&'−1 por el brazo apoyado']},
+ e:{nom:'Antebrazo (codo)',tab:'A',pk:'ante',v:p=>p.ang.e,min:0,max:150,c:[[0,60,2,'menos de 60°'],[60,100,1,'60–100°'],[100,150,2,'más de 100°']],mod:M=>[M.cruce&&'+1 por cruzar la línea media o salir al lado']},
+ w:{nom:'Muñeca',tab:'A',pk:'mun',v:p=>Math.abs(p.ang.w),min:0,max:30,c:[[0,5,1,'0–5°'],[5,15,2,'5–15°'],[15,30,3,'más de 15°']],mod:M=>[M.desv&&'+1 por la desviación hacia un lado']}};
+const TABLA={A:'grupo A: brazos, antebrazos y muñecas',B:'grupo B: cuello, tronco y piernas'};
+const pts=n=>`${n} ${n===1?'punto':'puntos'}`;
+function fichaHTML(k){const ra=rula('antes'),rd=rula('despues'),cab=t=>`<div class="fcab"><h3>${t}</h3><button type="button" data-cerrar aria-label="Cerrar">×</button></div>`;
+ if(k==='p'){const pie=p=>p.sit?'semisentada en el banco':p.pie?'de pie, con un pie en el apoyapiés':'de pie, con apoyo en los dos pies';
+  return cab('Piernas y tiempo de pie')+`<p class="fpt"><b style="color:var(--bad)">Antes:</b> ${pie(ra.p)} → ${pts(ra.piernas)}.</p><p class="fpt"><b style="color:var(--ok)">Después:</b> ${pie(rd.p)} → ${pts(rd.piernas)}.</p>
+  <p class="fnota">RULA da 1 punto a las piernas bien apoyadas y no cuenta las ${fmt(S.horas)} h de pie. Por eso el tiempo de pie se controla aparte: banco semisentado, pausas y tapete. Entra en el ${TABLA.B}.</p>`}
+ const C=CORTES[k],va=C.v(ra.p),vd=C.v(rd.p),W=C.max-C.min,pc=v=>clamp((v-C.min)/W*100,1.5,98.5);
+ const mods=sc=>C.mod(S.rula[sc]).filter(Boolean),ma=mods('antes'),md=mods('despues');
+ const enR=v=>k==='w'?RANGO.w(v):RANGO[k](v);
+ const tramo=([a,b,n])=>{const rojo=!enR((a+b)/2),fondo=rojo?`color-mix(in srgb,var(--red) ${[0,30,48,66,82][n]}%,#fff)`:'#e8e4d2';return `<span style="width:${(b-a)/W*100}%;background:${fondo};color:${rojo&&n>2?'#fff':'#2a1f16'}">${n}<small>${C.c.find(c=>c[0]===a)[3]}</small></span>`};
+ const ang=v=>k==='w'?`${Math.round(v)}°`:angTxt(k,v).replace(' flexión','');
+ return cab(C.nom)+`<p class="fpt"><b style="color:var(--bad)">Antes:</b> ${angTxt(k,k==='w'?ra.p.ang.w:va)} → ${pts(ra[C.pk])}${ma.length?` (${ma.join(', ')})`:''}.</p>
+ <p class="fpt"><b style="color:var(--ok)">Después:</b> ${angTxt(k,k==='w'?rd.p.ang.w:vd)} → ${pts(rd[C.pk])}${md.length?` (${md.join(', ')})`:''}.</p>
+ <div class="escala" role="img" aria-label="Puntos de RULA según el ángulo del ${C.nom.toLowerCase()}: ${C.c.map(c=>c[3]+', '+pts(c[2])).join('; ')}">${C.c.map(tramo).join('')}
+  <i class="nt a" style="left:${pc(va)}%"></i><i class="nt d" style="left:${pc(vd)}%"></i><i class="mk a" style="left:${pc(va)}%">Antes ${ang(va)}</i><i class="mk d" style="left:${pc(vd)}%">Después ${ang(vd)}</i></div>
+ <p class="fnota">Los números son los puntos de RULA según el ángulo${k==='w'?' (hacia arriba o hacia abajo)':''}; en rojo, los tramos que el modelo pinta de rojo. Entra en el ${TABLA[C.tab]}.</p>`}
+function abrirFicha(k){fichaK=fichaK===k?null:k;if(!fichaVista){fichaVista=true;try{localStorage.setItem('pp-ficha-vista','1')}catch(e){}}pintarFicha();board();req();
+ if(fichaK){const f=$('#ficha');requestAnimationFrame(()=>f.scrollIntoView({block:'nearest',behavior:sinMov?'auto':'smooth'}))}}
+function pintarFicha(){const f=$('#ficha'),abierta=!!fichaK&&paso>=0;f.hidden=!abierta;$('#tTxt').hidden=abierta;$('#tKey').hidden=abierta;if(abierta)f.innerHTML=fichaHTML(fichaK)}
+labs.addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b)abrirFicha(b.dataset.seg)});
+$('#ficha').addEventListener('click',e=>{if(e.target.closest('[data-cerrar]')){const k=fichaK;fichaK=null;pintarFicha();board();req();const b=labs.querySelector(`[data-seg="${k}"]`);if(b)b.focus()}});
+/* paso 6: qué grupo de RULA bajó más; la respuesta sale del modelo */
+function quizHTML(){const ra=rula('antes'),rd=rula('despues'),dA=ra.A-rd.A,dB=ra.B-rd.B,bien=dA>dB?0:dB>dA?1:2;
+ const ops=['Brazos, antebrazos y muñecas','Cuello, tronco y piernas','Los dos por igual'];
+ let res='';if(quizR!==null){const M=S.rula.despues,B=rd.D>=rd.C,it=B?[rd.cuello>1&&`el cuello (${angTxt('n',rd.p.ang.n)}, ${pts(rd.cuello)})`,rd.tronco>1&&`el tronco (${angTxt('t',rd.p.ang.t)})`,rd.piernas>1&&'el apoyo en un pie']:[rd.brazo>1&&`el brazo (${angTxt('s',rd.p.ang.s)})`,rd.ante>1&&`el codo (${angTxt('e',rd.p.ang.e)})`,rd.mun>1&&`la muñeca (${angTxt('w',rd.p.ang.w)})`];
+  const ext=[...it.filter(Boolean),M.musc&&'la tarea repetida más de 4 veces por minuto (+1)',+M.carga&&`la carga (+${M.carga})`].filter(Boolean);
+  res=`${quizR===bien?'<b>Correcto.</b>':'<b>No exactamente.</b>'} Brazos, antebrazos y muñecas: el puntaje A pasa de ${ra.A} a ${rd.A}. Cuello, tronco y piernas: el puntaje B pasa de ${ra.B} a ${rd.B}.${ext.length?` Lo que deja el después en ${rd.fin}: ${lista(ext)}.`:''}`}
+ return `<p id="qP">¿Qué grupo de RULA bajó más con las mejoras?</p><div class="qops" role="group" aria-labelledby="qP">${ops.map((o,i)=>`<button type="button" data-q="${i}" ${quizR!==null?'disabled':''} class="${quizR===null?'':i===bien?'si':i===quizR?'no':''}">${quizR!==null&&i===bien?'✓ ':quizR===i?'✗ ':''}${o}</button>`).join('')}</div><p class="qres" aria-live="polite">${res}</p>`}
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b||quizR!==null)return;quizR=+b.dataset.q;$('#quiz').innerHTML=quizHTML()});
+/* ---------- recorrido ---------- */
+const ppm=()=>fmt(60/S.cicloSeg),est=()=>S.med.cicloSeg?'':' (estimado)';
+const lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const fueraDe=p=>{const F=flags(p);return ['n','t','s','e','w'].filter(k=>F[k]).map(k=>NOM[k].toLowerCase())};
+const CLAVE={r:'Postura',y:'Repetitividad',b:'Organización',g:'Mejora (control)'},CCOL={r:'--red',y:'--yel',b:'--blu',g:'--grn'};
+const PASOS=[
+ {t:'Postura actual',v:'antes',cam:'lateral',capa:'postura',txt:()=>{const f=fueraDe(pose('antes'));return `Desmolda piezas de una bandeja de silicona y las pasa al recipiente, unas ${ppm()} por minuto${est()}, de pie ${fmt(S.horas)} h por jornada. ${f.length?`En el desmoldeo (★), en rojo los ángulos fuera del rango de referencia: ${lista(f)}.`:'Todos los segmentos quedan dentro de los cortes de RULA.'}`}},
+ {t:'Peligros',v:'antes',cam:'lateral',capa:'mejoras',key:'ryb',txt:()=>'Peligro biomecánico (GTC 45): postura forzada de cuello y muñeca, postura prolongada de pie y movimiento repetitivo de manos. Peligro psicosocial (jornada de trabajo): sin pausas programadas ni rotación de tareas.'},
+ {t:'Medidas del puesto',v:'antes',cam:'lateral',capa:'cotas',txt:()=>{const p=pose('antes'),B=BANDA[S.tarea],m=p.work.y*100,c=p.elbowY*100,dd=m-c,rg=B[1]<=0?`${-B[1]} a ${-B[0]} cm por debajo del codo`:`${B[0]} a ${B[1]} cm por encima del codo`;return `Las manos trabajan a ${cm(m)} cm del piso, ${fmt(Math.abs(dd))} cm ${dd>=0?'por encima':'por debajo'} del codo (${fmt(c)} cm), porque la pieza se manipula ${fmt(S.objAlto)} cm sobre la mesa de ${fmt(p.surf*100)} cm. Para trabajo ${B[2].split(' ')[0]}, Grandjean recomienda trabajar ${rg}: entre ${cm(c+B[0])} y ${cm(c+B[1])} cm.`}},
+ {t:'Puesto intervenido',v:'despues',cam:()=>fig.clientWidth<640?'lateral':'tres',capa:'mejoras',key:'g',txt:()=>{const I=S.intv,p=pose('despues'),ing=[p.sit&&'banco semisentado',I.dMesa&&`mesa a ${fmt(p.top*100)} cm`,I.tapete&&'tapete antifatiga',I.apoyapies&&'barra apoyapiés',I.bandeja&&`bandeja apoyada en la mesa, a ${fmt(I.alcanceD)} cm del borde`,I.recipiente&&'recipiente bajo dentro del alcance cercano'].filter(Boolean);
+  return [ing.length&&`Ingeniería: ${lista(ing)}.`,I.calzado&&'EPP: calzado cerrado con plantilla amortiguadora.',I.pausas&&`Administrativo: pausa de ${fmt(S.pausaDur)} min cada ${fmt(S.pausaCada)} min, rotación de tareas y no más de ${fmt(S.pieCont)} min de pie seguidos.`].filter(Boolean).join(' ')||'No hay mejoras activas. Actívenlas en «Editar medidas, ángulos y puntajes».'}},
+ {t:'Postura mejorada',v:'despues',cam:'lateral',capa:'postura',txt:()=>{const p=pose('despues'),f=fueraDe(p);return `${p.sit?'Semisentada':p.pie?'De pie, alternando un pie en el apoyapiés':'De pie'}. Ángulos esperados con las mejoras: tronco ${angTxt('t',p.ang.t)}; cuello ${angTxt('n',p.ang.n)}. ${f.length?`Sigue fuera de rango: ${lista(f)}.`:`Ningún segmento sale del rango de referencia${(()=>{const r=rula('despues'),q=[['n','cuello',r.cuello],['t','tronco',r.tronco],['s','brazo',r.brazo],['e','codo',r.ante],['w','muñeca',r.mun]].filter(x=>x[2]>1);return q.length?`; aun así, RULA suma puntos por ${lista(q.map(([k,nm,n])=>`${nm==='muñeca'?'la muñeca':'el '+nm} (${angTxt(k,k==='w'?p.ang.w:p.ang[k])}, ${n} puntos)`))}`:''})()}.`}${S.intv.bandeja?' En el ciclo, la pieza se desmolda sobre la bandeja, sin levantarla.':''}`}},
+ {t:'Antes y después',v:'comparar',cam:'lateral',capa:'nada',quiz:true,txt:()=>{const a=rula('antes').fin,d=rula('despues').fin;return `Los dos ciclos van al mismo ritmo, unas ${ppm()} piezas por minuto${est()}. RULA se calcula en el desmoldeo (★), la postura crítica del ciclo: pasa de ${a} (nivel de acción ${NAC(a)}: ${NIVEL(a).toLowerCase()}) a ${d} (nivel de acción ${NAC(d)}: ${NIVEL(d).toLowerCase()}). ${S.rula.despues.musc?'RULA suma +1 por repetir más de 4 veces por minuto y no mide el tiempo de pie; ':'RULA no mide el tiempo de pie; '}la frecuencia de acciones y las pausas se evalúan con OCRA en la ficha técnica.`}}];
+let paso=0,ult=0;
+$('#prog').innerHTML=PASOS.map((p,i)=>`<button data-paso="${i}" aria-label="Paso ${i+1}: ${p.t}" title="${p.t}"></button>`).join('');
+function irPaso(i){paso=ult=i;fichaK=null;quizR=null;try{history.replaceState(null,'','#paso-'+(i+1))}catch(e){}const p=PASOS[i];S.vista=p.v;if(p.v!=='comparar')S.edit=p.v;S.capa=p.capa;S.cocina=false;panel();
+ const c=typeof p.cam==='function'?p.cam():p.cam;if(cam)setCam(c);else{S.cam=c;syncButtons();rebuild()}
+ /* Antes y después arranca en movimiento; los demás pasos, en la postura crítica */
+ play(i===PASOS.length-1&&!sinMov)}
+function tour(){const lib=paso<0,p=PASOS[lib?ult:paso],qz=$('#quiz');qz.hidden=lib||!p.quiz;if(!qz.hidden)qz.innerHTML=quizHTML();
+ $('#tStep').textContent=lib?'Vista libre':`Paso ${paso+1} de ${PASOS.length}`;
+ $('#tTit').textContent=lib?'Explorando el modelo':p.t;
+ $('#tTxt').textContent=lib?`«Volver» retoma el recorrido en «${p.t}».`:p.txt();
+ $('#tKey').innerHTML=lib||!p.key?'':[...p.key].map(c=>`<span><i style="background:var(${CCOL[c]})"></i>${CLAVE[c]}</span>`).join('');
+ $('#bPrev').disabled=!lib&&paso===0;
+ $('#bNext').textContent=lib?'Volver':paso===PASOS.length-1?'Al inicio':'Siguiente';
+ document.querySelectorAll('[data-paso]').forEach((b,i)=>{b.classList.toggle('hecho',i<(lib?ult:paso));if(!lib&&i===paso)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});giro();pintarFicha()}
+$('#bNext').addEventListener('click',()=>irPaso(paso<0?ult:(paso+1)%PASOS.length));
+/* Con el dedo, en el recorrido: deslizar en horizontal gira alrededor de la persona y en vertical mueve la página.
+   OrbitControls (r128) bloquea el scroll desde touchstart, así que en ese modo el toque no le llega. */
+let tq=null;const enTour=()=>!(paso<0||$('#dExp').open);
+function girarH(a){if(!cam)return;const o=cam.position.clone().sub(ctl.target);o.applyAxisAngle(V(0,1,0),a);cam.position.copy(ctl.target).add(o);cam.lookAt(ctl.target);if(!free){free=true;giro()}req()}
+fig.addEventListener('touchstart',e=>{if(!enTour()||!ctl)return;e.stopPropagation();tq=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,dir:null}:null},{capture:true,passive:true});
+fig.addEventListener('touchmove',e=>{if(!enTour()||!ctl)return;e.stopPropagation();if(!tq||e.touches.length!==1)return;const t=e.touches[0],dx=t.clientX-tq.x,dy=t.clientY-tq.y;
+ if(!tq.dir){if(Math.hypot(dx,dy)<8)return;tq.dir=Math.abs(dx)>Math.abs(dy)?'h':'v'}
+ if(tq.dir!=='h')return;tq.x=t.clientX;tq.y=t.clientY;girarH(-dx/fig.clientWidth*Math.PI*1.6)},{capture:true,passive:true});
+fig.addEventListener('touchend',e=>{if(enTour())e.stopPropagation();tq=null},{capture:true});
+$('#bVista').addEventListener('click',()=>{const p=PASOS[paso<0?ult:paso],c=typeof p.cam==='function'?p.cam():p.cam;setCam(c);giro()});
+$('#bPrev').addEventListener('click',()=>irPaso(paso<0?ult:Math.max(0,paso-1)));
+$('#prog').addEventListener('click',e=>{const b=e.target.closest('[data-paso]');if(b)irPaso(+b.dataset.paso)});
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea,summary')||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight'){e.preventDefault();$('#bNext').click()}else if(e.key==='ArrowLeft'&&!$('#bPrev').disabled){e.preventDefault();$('#bPrev').click()}});
+const libre=()=>{if(paso>=0){paso=-1;tour()}};
+/* Siempre se puede girar. En el recorrido solo en horizontal (alrededor de la persona), sin zoom ni desplazamiento:
+   así, en el celular, deslizar hacia arriba o abajo sigue moviendo la página. En vista libre o con «Explorar», todo. */
+function giro(){const todo=paso<0||$('#dExp').open;if(ctl){ctl.enabled=true;ctl.enableZoom=todo;ctl.enablePan=todo;if(todo){ctl.minPolarAngle=0;ctl.maxPolarAngle=Math.PI*.5}}
+ if(renderer)renderer.domElement.style.touchAction=todo?'none':'pan-y';$('#bVista').hidden=!free||paso<0}
+$('#dExp').addEventListener('toggle',giro);
+if(location.hash==='#editar')document.querySelectorAll('.interno').forEach(d=>d.hidden=false);
+
+function syncButtons(){
+ document.querySelectorAll('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vista===S.vista));
+ document.querySelectorAll('[data-cam]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cam===S.cam));
+ document.querySelectorAll('[data-capa]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.capa===S.capa));
+ document.querySelectorAll('[data-post]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.post===S.intv.postura));
+ $('#segPost').hidden=S.vista==='antes';tour();
+ $('#cocina').checked=S.cocina;
+ $('#hint').textContent=S.capa==='postura'&&S.cam!=='lateral'?'Los ángulos se leen en la vista lateral.':'';
+}
+const pnl=$('#panel');
+pnl.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||t.type==='checkbox'||t.tagName==='SELECT')return;if(t.value==='')return;const v=+t.value;put(k,v);document.querySelectorAll(`[data-k="${k}"]`).forEach(o=>{if(o!==t)o.value=v});save();rebuild()});
+pnl.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.m){S.med[t.dataset.m]=t.checked;save();panel();return}
+ const k=t.dataset.k;if(!k)return;
+ if(t.type==='checkbox'){put(k,t.checked);save();panel();rebuild()}
+ else if(t.tagName==='SELECT'){put(k,t.dataset.t==='s'?t.value:+t.value);save();panel();syncButtons();rebuild()}});
+pnl.addEventListener('click',e=>{const b=e.target.closest('[data-edit]');if(!b)return;S.edit=b.dataset.edit;if(S.vista!=='comparar')S.vista=S.edit;save();syncButtons();panel();req()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vista],[data-cam],[data-capa],[data-post]');if(!b)return;libre();
+ if(b.dataset.vista){S.vista=b.dataset.vista;if(S.vista!=='comparar'){S.edit=S.vista;panel()}save();syncButtons();req()}
+ else if(b.dataset.cam){if(cam)setCam(b.dataset.cam);else{S.cam=b.dataset.cam;syncButtons()}}
+ else if(b.dataset.capa){S.capa=b.dataset.capa;syncButtons();rebuild()}
+ else{S.intv.postura=b.dataset.post;save();syncButtons();panel();rebuild()}});
+$('#cocina').addEventListener('change',e=>{S.cocina=e.target.checked;libre();req()});
+
+/* ---------- salidas ---------- */
+const msg=t=>{$('#msg').textContent=t;clearTimeout(msg.h);msg.h=setTimeout(()=>$('#msg').textContent='',5000)};
+function resumen(){
+ const ra=rula('antes'),rd=rula('despues'),pa=ra.p,pd=rd.p,I=S.intv,pr=k=>S.med[k]?'':' (provisional)';
+ const ang=p=>['t','n','s','e','w'].map(k=>`${NOM[k].toLowerCase()} ${angTxt(k,p.ang[k])}`).join(', ')+(p.sit?', semisentada':p.pie?', alterna un pie en el apoyapiés':`, rodillas ${fmt(p.ang.k)}°`);
+ const rl=r=>`RULA ${r.fin} (${NIVEL(r.fin).toLowerCase()}): brazo ${r.brazo}, antebrazo ${r.ante}, muñeca ${r.mun}, giro ${r.giro}, A ${r.A}; cuello ${r.cuello}, tronco ${r.tronco}, piernas ${r.piernas}, B ${r.B}; C ${r.C}, D ${r.D}.`;
+ const B=BANDA[S.tarea];
+ return [`MODELO 3D A ESCALA 1:1 · PUESTO AUXILIAR DE PASTELERÍA`,
+ `Trabajadora: estatura ${fmt(S.H)} cm${pr('H')}. Codo de pie ${fmt(pa.elbowY*100)} cm.`,
+ `Mesa: alto ${fmt(S.mesaAlto)} cm${pr('mesaAlto')}, largo ${fmt(S.mesaLargo)} cm${pr('mesaLargo')}, fondo ${fmt(S.mesaFondo)} cm${pr('mesaFondo')}.`,
+ `Distancia abdomen-mesa ${fmt(S.dist)} cm${pr('dist')}; punto de trabajo a ${fmt(S.alcance)} cm del borde${pr('alcance')}; manos a ${fmt(S.objAlto)} cm sobre la mesa${pr('objAlto')}.`,
+ `Altura recomendada para trabajo ${B[2]}: ${fmt(pa.elbowY*100+B[0])}–${fmt(pa.elbowY*100+B[1])} cm (antes), ${fmt(pd.elbowY*100+B[0])}–${fmt(pd.elbowY*100+B[1])} cm (después).`,
+ `ANTES (de pie ${fmt(S.horas)} h, sin pausas programadas): ${ang(pa)}. Superficie de trabajo ${fmt(pa.surf*100)} cm. ${rl(ra)}`,
+ `DESPUÉS (de pie continuo ${fmt(S.pieCont)} min, propuesta${I.pausas?`; pausa de ${fmt(S.pausaDur)} min cada ${fmt(S.pausaCada)} min`:''}): ${ang(pd)}. Superficie de trabajo ${fmt(pd.surf*100)} cm. ${rl(rd)}`,
+ `Ciclo de la tarea: ${fmt(S.cicloSeg)} s por pieza (unas ${ppm()} piezas por minuto)${pr('cicloSeg')}.`,
+ `Mejoras modeladas:${[I.postura==='semi'?'banco semisentado (ingeniería)':'alternancia con apoyapiés',I.dMesa&&`mesa a ${fmt(pd.top*100)} cm (ingeniería)`,I.tapete&&'tapete antifatiga (ingeniería)',I.apoyapies&&'barra apoyapiés (ingeniería)',I.bandeja&&`bandeja apoyada en la mesa a ${fmt(I.alcanceD)} cm del borde, manos a ${fmt(I.manosD)} cm sobre ella (ingeniería)`,I.calzado&&'calzado cerrado con plantilla amortiguadora y suela antideslizante (EPP)',I.pausas&&'pausas y rotación (administrativo)',I.recipiente&&'recipiente bajo (10 cm) en alcance cercano',I.giratoria&&'base giratoria'].filter(Boolean).join(', ')}.`,
+ `Ángulos del antes marcados como medidos: ${ANG.filter(a=>S.med['a'+a[0]]).map(a=>a[1].split(' ')[0]).join(', ')||'ninguno todavía'}.`].join('\n');
+}
+$('#bCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(resumen());msg('Medidas copiadas.')}catch(e){msg('No se pudo copiar desde aquí.')}});
+let prev=null;
+$('#bReset').addEventListener('click',()=>{const keep={vista:S.vista,cam:S.cam,capa:S.capa,cocina:S.cocina,edit:S.edit};
+ if(prev){S=prev;prev=null;$('#bReset').textContent='Restaurar valores';msg('Se recuperaron tus valores.')}
+ else{prev=clone(S);S=clone(DEF);S.med={};$('#bReset').textContent='Deshacer';setTimeout(()=>{prev=null;$('#bReset').textContent='Restaurar valores'},8000);msg('Valores de ejemplo restaurados.')}
+ Object.assign(S,keep);save();syncButtons();panel();rebuild()});
+
+function pngBlob(){render();const c=renderer.domElement,o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d'),k=c.width/fig.clientWidth;x.drawImage(c,0,0);x.scale(k,k);
+ const C={r:['#d7261e','#fff'],y:['#f2c200','#2a1f16'],b:['#2f6fd6','#fff'],g:['#2f7d4f','#fff'],'':['#ffffff','#2a1f16']};
+ x.font='600 13px Barlow, sans-serif';x.textBaseline='middle';
+ for(const l of lastLabels){const w=x.measureText(l.t).width+14,[bg,fg]=C[l.c||''];x.fillStyle=bg;x.fillRect(l.x,l.y-11,w,22);x.fillStyle=fg;x.fillText(l.t,l.x+7,l.y)}
+ x.font='700 16px "Barlow Condensed", sans-serif';for(const b of lastLabels.badges){const w=x.measureText(b.t).width+20;x.fillStyle='#2a1f16';x.fillRect(b.x,b.y,w,28);x.fillStyle='#fff';x.fillText(b.t,b.x+10,b.y+14)}
+ const sp=lastLabels.split;if(sp){x.fillStyle='#2a1f16';x.fillRect(sp.x,sp.y,sp.w,sp.h)}
+ return new Promise(r=>o.toBlob(r,'image/png'))}
+function objText(sc){const root=new THREE.Group(),e=env.clone(),g=(sc==='antes'?gA:gB).clone();root.add(e,g);
+ const rm=[];root.traverse(o=>{if(o.userData.guia||o.isLine||o.isLight)rm.push(o)});rm.forEach(o=>o.parent&&o.parent.remove(o));
+ root.scale.setScalar(100);root.traverse(o=>o.visible=true);root.updateMatrixWorld(true);return new THREE.OBJExporter().parse(root)}
+(()=>{
+ $('#bPng').hidden=false;$('#bObj').hidden=false;
+ const sv=async(filename,data)=>{try{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg('Archivo guardado.')}catch(e){msg('No se pudo guardar el archivo.')}};
+ $('#bPng').addEventListener('click',async()=>{const b=await pngBlob();sv(`puesto-${S.vista}-${S.cam}.png`,b)});
+ $('#bObj').addEventListener('click',async()=>{msg('Preparando el modelo…');try{if(!window.JSZip)await new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=ko;document.head.appendChild(s)});const z=new JSZip();z.file('puesto-antes-cm.obj','# Unidades: centimetros\n'+objText('antes'));z.file('puesto-despues-cm.obj','# Unidades: centimetros\n'+objText('despues'));sv('puesto-pasteleria-obj.zip',await z.generateAsync({type:'blob'}))}catch(e){msg('No se pudo preparar el modelo.')}});
+})();
+
+syncButtons();panel();
+{const m=/^#paso-([1-6])$/.exec(location.hash);if(m)irPaso(m[1]-1)}
+if(document.readyState==='complete')init3d();else addEventListener('load',init3d);
+}
+</script>
+</body>
+</html>
